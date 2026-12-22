@@ -2450,7 +2450,6 @@
         audioCtx: null,
         englishVoices: [],
         grouped: { male: [], female: [], unknown: [] },
-        unlocked: false,
         onVoicesUpdated: null,
 
         init() {
@@ -2515,26 +2514,20 @@
             if (Ctx) {
               try {
                 this.audioCtx = new Ctx();
-              } catch {
+              } catch (error) {
                 this.audioCtx = null;
+                console.warn("Unable to create the audio context.", error);
               }
             }
           }
-          if (this.audioCtx && this.audioCtx.state === "suspended") {
-            this.audioCtx.resume().catch(() => {});
+          if (this.audioCtx && this.audioCtx.state !== "running") {
+            this.audioCtx.resume().catch((error) => {
+              console.warn("Unable to resume the audio context.", error);
+            });
           }
-          if (this.synth && !this.unlocked) {
-            // Short silent utterance unlocks speechSynthesis on Safari/iOS
-            try {
-              const prime = new SpeechSynthesisUtterance("");
-              prime.volume = 0;
-              this.synth.speak(prime);
-              this.synth.cancel();
-            } catch {
-              // Ignore unlock errors
-            }
+          if (this.synth?.paused) {
+            this.synth.resume();
           }
-          this.unlocked = true;
         },
 
         cancel() {
@@ -2566,16 +2559,21 @@
           utter.volume = 1.0;
 
           try {
+            if (this.synth.paused) this.synth.resume();
             this.synth.speak(utter);
-          } catch {
-            // Ignore speech synthesis errors on restricted browsers
+          } catch (error) {
+            console.warn("Unable to start speech synthesis.", error);
           }
         },
 
         beep(kind = "work") {
           if (state.muted || !state.beeps || !this.audioCtx) return;
           const ctx = this.audioCtx;
-          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+          if (ctx.state !== "running") {
+            ctx.resume().catch((error) => {
+              console.warn("Unable to resume the audio context for a beep.", error);
+            });
+          }
 
           const playTone = (freq, startOffset, duration, gainPeak = 0.14, type = "triangle") => {
             const osc = ctx.createOscillator();
@@ -3569,6 +3567,9 @@
         // Voice test, mute, fullscreen, PWA install & history clear
         el.btnTestVoice.addEventListener("click", testVoice);
         el.btnQuickVoiceTest.addEventListener("click", testVoice);
+        [el.btnStart, el.btnRestart, el.btnTestVoice, el.btnQuickVoiceTest].forEach((btn) => {
+          btn.addEventListener("pointerdown", () => AudioController.unlock(), { passive: true });
+        });
         el.muteBtns.forEach((btn) => btn.addEventListener("click", toggleMute));
         el.fsBtns.forEach((btn) => btn.addEventListener("click", () => FullscreenController.toggle()));
         el.btnInstallApp.addEventListener("click", () => PWAController.promptInstall());
