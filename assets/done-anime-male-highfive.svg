@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Modern anime male runner high-fiving his glowing future self">
+  <defs>
+    <radialGradient id="am2-bg" cx="50%" cy="46%" r="70%">
+      <stop offset="0%" stop-color="#1b2646"/>
+      <stop offset="56%" stop-color="#101528"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </radialGradient>
+    <linearGradient id="am2-flash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8c9"/>
+      <stop offset="50%" stop-color="#ffb703"/>
+      <stop offset="100%" stop-color="#ff5b2e"/>
+    </linearGradient>
+    <linearGradient id="am2-future" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="am2-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fce0c8"/>
+      <stop offset="100%" stop-color="#e8ac87"/>
+    </linearGradient>
+    <pattern id="am2-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.9" fill="#00d4ff" fill-opacity="0.16"/>
+    </pattern>
+    <filter id="am2-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="600" height="420" fill="url(#am2-bg)"/>
+  <circle cx="300" cy="190" r="220" fill="url(#am2-dots)"/>
+
+  <!-- Speed lines radiating from high-five -->
+  <g stroke="#ffffff" stroke-opacity="0.1" stroke-width="2.5" stroke-linecap="round">
+    <line x1="300" y1="146" x2="28" y2="18"/>
+    <line x1="300" y1="146" x2="572" y2="20"/>
+    <line x1="300" y1="146" x2="16" y2="152"/>
+    <line x1="300" y1="146" x2="584" y2="156"/>
+    <line x1="300" y1="146" x2="120" y2="0"/>
+    <line x1="300" y1="146" x2="480" y2="0"/>
+  </g>
+
+  <path d="M0 370 L600 342 L600 420 L0 420 Z" fill="#0c1220"/>
+
+  <!-- High-five starburst flash -->
+  <g filter="url(#am2-glow)">
+    <polygon points="300,66 314,116 364,90 332,134 384,150 330,158 354,206 308,176 298,224 286,176 242,204 266,158 214,148 264,132 234,88 282,116" fill="url(#am2-flash)" stroke="#090c14" stroke-width="3.8" stroke-linejoin="round"/>
+    <polygon points="300,98 310,128 338,116 320,140 346,150 318,156 328,180 302,164 278,180 286,156 258,148 284,138 268,114 292,128" fill="#fffdf2"/>
+  </g>
+
+  <!-- Left Anime Male Athlete (Present Self) -->
+  <g stroke="#090c14" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="182" cy="364" rx="68" ry="12" fill="#05070c" stroke="none" opacity="0.72"/>
+    <path d="M160 278 L130 344 L156 348 L184 290 Z" fill="#1e293b"/>
+    <path d="M196 278 L224 346 L250 340 L216 274 Z" fill="#1e293b"/>
+    <path d="M118 340 Q138 332 162 344 L156 362 L112 358 Q110 348 118 340 Z" fill="#ff5b2e"/>
+    <path d="M218 340 Q242 332 258 344 L262 358 L220 362 Z" fill="#ff5b2e"/>
+
+    <!-- Back fist pumped -->
+    <path d="M152 208 L112 246 L94 214" fill="none" stroke="#090c14" stroke-width="24"/>
+    <path d="M152 208 L112 246 L94 214" fill="none" stroke="url(#am2-skin)" stroke-width="15"/>
+    <!-- Tank top -->
+    <path d="M148 192 Q184 176 218 196 L216 284 L152 284 Z" fill="#00d4ff"/>
+    <path d="M174 188 L194 188 L192 282 L172 282 Z" fill="#ffffff" fill-opacity="0.28" stroke="none"/>
+    <!-- High-five arm -->
+    <path d="M212 202 L262 178 L286 148" fill="none" stroke="#090c14" stroke-width="24"/>
+    <path d="M212 202 L262 178 L286 148" fill="none" stroke="url(#am2-skin)" stroke-width="15"/>
+    <path d="M256 172 L272 158" stroke="#10b981" stroke-width="14"/>
+
+    <!-- Anime Head -->
+    <path d="M144 146 Q142 104 178 102 Q214 104 212 146 Q208 178 178 188 Q148 178 144 146 Z" fill="url(#am2-skin)"/>
+    <!-- Spiky Anime Hair -->
+    <path d="M138 140 L128 118 L148 112 L144 88 L166 100 L176 76 L192 98 L216 86 L208 114 L224 122 L212 140 Q198 122 184 126 Q172 114 158 126 Q146 124 138 140 Z" fill="#1e2436"/>
+    <!-- Sweatband -->
+    <path d="M144 132 Q178 120 212 132 L210 142 Q178 130 146 142 Z" fill="#ff5b2e"/>
+    <!-- Laughing anime eyes & huge proud grin -->
+    <path d="M162 150 Q170 140 178 150" fill="none" stroke="#090c14" stroke-width="3.6"/>
+    <path d="M186 148 Q194 138 202 148" fill="none" stroke="#090c14" stroke-width="3.6"/>
+    <path d="M168 160 Q184 178 198 158 Z" fill="#ffffff" stroke="#090c14" stroke-width="3.2"/>
+    <path d="M126 116 Q118 132 130 136 Q140 130 126 116 Z" fill="#00d4ff" stroke="#090c14" stroke-width="2.5"/>
+  </g>
+
+  <!-- Right Glowing Anime Future Self (Translucent Neon Energy) -->
+  <g filter="url(#am2-glow)" opacity="0.94">
+    <ellipse cx="422" cy="356" rx="68" ry="12" fill="#10b981" opacity="0.32"/>
+    <g stroke="#090c14" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M396 270 L368 338 L394 342 L416 280 Z" fill="url(#am2-future)"/>
+      <path d="M430 270 L466 334 L492 326 L450 264 Z" fill="url(#am2-future)"/>
+      <path d="M430 192 Q502 186 538 240 Q494 246 446 250 Z" fill="#8b5cf6" fill-opacity="0.8"/>
+      <path d="M388 192 Q424 176 458 196 L448 278 L394 278 Z" fill="url(#am2-future)"/>
+      <path d="M392 200 L338 176 L314 148" fill="none" stroke="#090c14" stroke-width="24"/>
+      <path d="M392 200 L338 176 L314 148" fill="none" stroke="#34d399" stroke-width="14"/>
+      <path d="M452 206 L496 232 L522 194" fill="none" stroke="#090c14" stroke-width="22"/>
+      <path d="M452 206 L496 232 L522 194" fill="none" stroke="#00d4ff" stroke-width="13"/>
+      <!-- Glowing head + spiky anime hair silhouette -->
+      <path d="M390 146 Q388 104 424 102 Q460 104 458 146 Q454 178 424 188 Q394 178 390 146 Z" fill="url(#am2-future)"/>
+      <path d="M384 140 L376 116 L396 110 L392 84 L414 98 L426 74 L440 96 L464 86 L456 114 L472 122 L458 140 Z" fill="url(#am2-future)"/>
+      <!-- Sleek glowing visor -->
+      <path d="M392 136 Q422 130 456 136 L450 150 Q422 146 394 150 Z" fill="#fff4b8"/>
+      <path d="M402 162 Q420 174 436 160" fill="none" stroke="#090c14" stroke-width="3.6"/>
+    </g>
+  </g>
+
+  <!-- Spark stars -->
+  <g fill="#ffb703" stroke="#090c14" stroke-width="2.5">
+    <polygon points="88,92 94,106 108,112 94,118 88,132 82,118 68,112 82,106"/>
+    <polygon points="512,92 517,104 530,109 517,114 512,126 507,114 494,109 507,104" fill="#34d399"/>
+    <circle cx="298" cy="44" r="6" fill="#00d4ff"/>
+    <circle cx="484" cy="296" r="7" fill="#ff5b2e"/>
+  </g>
+</svg>

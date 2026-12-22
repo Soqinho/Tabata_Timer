@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Modern anime athletic man raising a glowing fist triumphantly">
+  <defs>
+    <radialGradient id="am1-bg" cx="50%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#3a1f28"/>
+      <stop offset="52%" stop-color="#17142b"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </radialGradient>
+    <linearGradient id="am1-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff5b2e"/>
+      <stop offset="100%" stop-color="#ffb703"/>
+    </linearGradient>
+    <linearGradient id="am1-hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="am1-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbd3b4"/>
+      <stop offset="100%" stop-color="#e5aa85"/>
+    </linearGradient>
+    <radialGradient id="am1-fistglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffb703" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ff4d2e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="am1-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.9" fill="#ff5b2e" fill-opacity="0.16"/>
+    </pattern>
+    <filter id="am1-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="600" height="420" fill="url(#am1-bg)"/>
+  <circle cx="300" cy="195" r="220" fill="url(#am1-dots)"/>
+
+  <!-- Shonen action speed lines -->
+  <g stroke="#ffb703" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round">
+    <line x1="406" y1="88" x2="120" y2="20"/>
+    <line x1="406" y1="88" x2="590" y2="30"/>
+    <line x1="406" y1="88" x2="600" y2="195"/>
+    <line x1="406" y1="88" x2="40" y2="240"/>
+    <line x1="406" y1="88" x2="260" y2="0"/>
+    <line x1="406" y1="88" x2="560" y2="340"/>
+  </g>
+
+  <!-- Glowing fist burst behind raised hand -->
+  <circle cx="408" cy="84" r="92" fill="url(#am1-fistglow)"/>
+  <g filter="url(#am1-glow)">
+    <polygon points="408,16 420,56 462,40 434,76 476,92 430,98 446,138 412,110 392,148 386,108 348,124 374,90 338,72 378,68 368,28 398,58" fill="#ffb703" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Floor angle -->
+  <path d="M0 364 L600 340 L600 420 L0 420 Z" fill="#0b0f1b"/>
+
+  <!-- Athletic Male Anime Character -->
+  <g stroke="#090c14" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Back arm flexing playfully -->
+    <path d="M214 248 L156 266 L152 212" fill="none" stroke="#090c14" stroke-width="38"/>
+    <path d="M214 248 L156 266 L152 212" fill="none" stroke="url(#am1-skin)" stroke-width="29"/>
+    <path d="M138 232 L166 232" stroke="#8b5cf6" stroke-width="14"/>
+    <circle cx="152" cy="204" r="18" fill="#fbd3b4"/>
+
+    <!-- Raised heroic right arm -->
+    <path d="M364 242 L396 168 L406 98" fill="none" stroke="#090c14" stroke-width="38"/>
+    <path d="M364 242 L396 168 L406 98" fill="none" stroke="url(#am1-skin)" stroke-width="29"/>
+    <!-- Wrist wrap -->
+    <path d="M390 124 L420 122" stroke="#10b981" stroke-width="16"/>
+    <!-- Clenched glowing fist -->
+    <rect x="386" y="64" width="42" height="38" rx="12" fill="#fbd3b4"/>
+    <line x1="398" y1="68" x2="398" y2="86" stroke="#090c14" stroke-width="3"/>
+    <line x1="410" y1="68" x2="410" y2="86" stroke="#090c14" stroke-width="3"/>
+    <line x1="420" y1="70" x2="420" y2="86" stroke="#090c14" stroke-width="3"/>
+
+    <!-- Neck & traps -->
+    <path d="M266 196 L266 230 L322 230 L322 196 Z" fill="url(#am1-skin)"/>
+    <path d="M212 248 Q250 218 294 218 Q338 218 372 248 L354 420 L232 420 Z" fill="url(#am1-skin)"/>
+
+    <!-- Fitted Athletic Tank -->
+    <path d="M238 228 L230 420 L356 420 L348 228 Q318 250 294 250 Q270 250 238 228 Z" fill="url(#am1-shirt)"/>
+    <!-- Sharp cel shadow side -->
+    <path d="M238 228 L230 420 L276 420 L268 242 Z" fill="#090c14" fill-opacity="0.18" stroke="none"/>
+    <!-- Sporty diagonal stripe -->
+    <polygon points="232,334 354,288 354,316 232,362" fill="#ffffff" fill-opacity="0.82" stroke="none"/>
+    <polygon points="232,366 354,320 354,332 232,378" fill="#8b5cf6" stroke="none"/>
+
+    <!-- Head (strong modern anime jawline) -->
+    <path d="M238 144 Q238 88 294 86 Q350 88 348 144 Q344 190 294 210 Q244 190 238 144 Z" fill="url(#am1-skin)"/>
+    <!-- Jaw cel shadow -->
+    <path d="M262 190 Q294 206 326 190 Q296 198 262 190 Z" fill="#d3906a" stroke="none"/>
+
+    <!-- Sharp laughing anime eyes & determined brows -->
+    <path d="M254 148 Q268 134 282 148" fill="none" stroke="#090c14" stroke-width="5"/>
+    <path d="M306 148 Q320 134 334 148" fill="none" stroke="#090c14" stroke-width="5"/>
+    <path d="M252 128 L284 134" stroke="#090c14" stroke-width="5"/>
+    <path d="M336 128 L304 134" stroke="#090c14" stroke-width="5"/>
+
+    <!-- Huge heroic laughing grin -->
+    <path d="M268 166 Q294 198 320 166 Q294 172 268 166 Z" fill="#ffffff" stroke="#090c14" stroke-width="3.6"/>
+    <path d="M276 178 Q294 188 312 178" fill="none" stroke="#ef4444" stroke-width="6"/>
+
+    <!-- Dynamic Spiky Modern Anime Hair -->
+    <path d="M232 144 L218 112 L242 108 L234 72 L264 88 L272 52 L296 80 L316 48 L324 84 L356 68 L344 106 L368 112 L348 144 Q338 118 326 116 Q320 136 308 138 Q304 114 290 112 Q280 134 268 136 Q262 118 250 118 Q238 128 232 144 Z" fill="url(#am1-hair)"/>
+    <!-- Vibrant coral rim light on hair -->
+    <path d="M272 56 L294 82 L316 52 L322 84" fill="none" stroke="#ff7a1a" stroke-width="3.5" stroke-opacity="0.8"/>
+    <!-- Sporty headband -->
+    <path d="M238 122 Q294 106 348 122 L346 134 Q294 118 240 134 Z" fill="#00d4ff"/>
+  </g>
+
+  <!-- Comedic exhausted-yet-proud steam puffs from shoulders -->
+  <g fill="#f1f5f9" fill-opacity="0.88" stroke="#090c14" stroke-width="3">
+    <circle cx="192" cy="156" r="14"/>
+    <circle cx="180" cy="136" r="10"/>
+    <circle cx="174" cy="116" r="7"/>
+    <circle cx="486" cy="240" r="12"/>
+    <circle cx="502" cy="222" r="9"/>
+  </g>
+
+  <!-- Floating embers & sparks -->
+  <g filter="url(#am1-glow)">
+    <polygon points="104,114 110,128 124,134 110,140 104,154 98,140 84,134 98,128" fill="#ffb703"/>
+    <circle cx="118" cy="316" r="7" fill="#ff5b2e"/>
+    <circle cx="508" cy="160" r="6" fill="#00d4ff"/>
+    <polygon points="484,296 488,308 500,312 488,316 484,328 480,316 468,312 480,308" fill="#34d399"/>
+  </g>
+</svg>
