@@ -482,7 +482,7 @@
       letter-spacing: 0.06em;
     }
 
-    /* Voice & Options Panel */
+    /* Sound & Options Panel */
     .panel-card {
       padding: 20px;
       border-radius: var(--radius-xl);
@@ -518,48 +518,11 @@
       color: var(--accent-2);
     }
 
-    .voice-controls-top {
+    .sound-controls-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-    }
-
-    .segmented {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: var(--radius-pill);
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid var(--border-subtle);
-      flex: 1;
-      min-width: 190px;
-    }
-    .seg-btn {
-      appearance: none;
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background var(--transition-fast), color var(--transition-fast),
-                  box-shadow var(--transition-fast);
-    }
-    .seg-btn[aria-pressed="true"] {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      box-shadow: 0 4px 16px var(--accent-glow);
-    }
-    .seg-btn:not([aria-pressed="true"]):hover {
-      color: var(--text-primary);
     }
 
     .btn-ghost {
@@ -591,9 +554,9 @@
       height: 16px;
     }
 
-    .voice-row-grid {
+    .sound-row-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 14px;
       align-items: center;
     }
@@ -611,7 +574,7 @@
       text-transform: uppercase;
       color: var(--text-muted);
     }
-    .voice-select {
+    .app-select {
       appearance: none;
       width: 100%;
       padding: 11px 36px 11px 14px;
@@ -628,7 +591,7 @@
       outline: none;
       transition: border-color var(--transition-fast);
     }
-    .voice-select:focus {
+    .app-select:focus {
       border-color: var(--accent);
     }
     .language-select {
@@ -637,7 +600,7 @@
       padding-left: 12px;
       padding-right: 30px;
     }
-    .voice-select option {
+    .app-select option {
       background: #141822;
       color: #f5f7fb;
     }
@@ -676,19 +639,6 @@
       border: 3px solid var(--accent);
       box-shadow: 0 2px 10px var(--accent-glow);
       cursor: pointer;
-    }
-
-    .voice-note {
-      font-size: 0.78rem;
-      color: var(--accent-2);
-      background: rgba(255, 183, 3, 0.09);
-      border: 1px solid rgba(255, 183, 3, 0.22);
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      line-height: 1.4;
-    }
-    .voice-note[hidden] {
-      display: none;
     }
 
     /* Toggle Chips */
@@ -1603,7 +1553,7 @@
       .param-card--wide {
         grid-column: auto;
       }
-      .voice-row-grid {
+      .sound-row-grid {
         grid-template-columns: 1fr;
       }
       .metrics-grid,
@@ -1667,7 +1617,7 @@
           </div>
         </div>
         <div class="header-actions">
-          <select class="voice-select language-select" data-language-select aria-label="App language">
+          <select class="app-select language-select" data-language-select aria-label="App language">
             <option value="en">English</option>
             <option value="de">Deutsch</option>
           </select>
@@ -1682,7 +1632,7 @@
           <button type="button" class="icon-btn icon-btn--square" id="btn-fullscreen-settings" aria-label="Toggle fullscreen">
             <span class="fs-icon"></span>
           </button>
-          <button type="button" class="icon-btn" id="btn-mute-settings" aria-label="Toggle voice mute">
+          <button type="button" class="icon-btn" id="btn-mute-settings" aria-label="Toggle sound mute">
             <span class="mute-icon"></span>
             <span class="mute-label">Sound On</span>
           </button>
@@ -1777,66 +1727,62 @@
         </div>
       </div>
 
-      <!-- Voice & Audio Settings Card -->
+      <!-- Sound Settings Card -->
       <div class="panel-card">
         <div class="panel-title-row">
           <h2 class="panel-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              <line x1="12" x2="12" y1="19" y2="22" />
-            </svg>
-            Voice Countdown (5 → 1)
-          </h2>
-        </div>
-
-        <div class="voice-controls-top">
-          <div class="segmented" role="group" aria-label="Voice gender">
-            <button type="button" class="seg-btn" id="btn-gender-female" data-gender="female" aria-pressed="true">Female</button>
-            <button type="button" class="seg-btn" id="btn-gender-male" data-gender="male" aria-pressed="false">Male</button>
-          </div>
-          <button type="button" class="btn-ghost" id="btn-test-voice">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
             </svg>
-            Test Voice
+            Sound Settings
+          </h2>
+        </div>
+
+        <div class="sound-controls-top">
+          <button type="button" class="btn-ghost" id="btn-test-beep">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            Test Beep
           </button>
         </div>
 
-        <div class="voice-row-grid">
+        <div class="sound-row-grid">
           <div class="field-group">
-            <label class="field-label" for="select-voice">System Voice</label>
-            <select id="select-voice" class="voice-select" aria-label="Select system voice"></select>
+            <label class="field-label" for="input-countdown-volume">
+              <span>Warning Beep Volume</span>
+              <span class="tabular" id="countdown-volume-display">65%</span>
+            </label>
+            <input id="input-countdown-volume" class="range-slider" type="range" min="0" max="1" step="0.05" value="0.65" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="input-rate">
-              <span>Speech Rate</span>
-              <span class="tabular" id="rate-display">1.12×</span>
+            <label class="field-label" for="input-countdown-pitch">
+              <span>Warning Beep Pitch</span>
+              <span class="tabular" id="countdown-pitch-display">880 Hz</span>
             </label>
-            <input id="input-rate" class="range-slider" type="range" min="0.85" max="1.4" step="0.05" value="1.12" />
+            <input id="input-countdown-pitch" class="range-slider" type="range" min="400" max="1600" step="20" value="880" />
           </div>
         </div>
-
-        <p id="voice-note" class="voice-note" hidden></p>
 
         <div class="toggle-row">
-          <button type="button" class="toggle-chip" id="toggle-cues" aria-pressed="true">
+          <button type="button" class="toggle-chip" id="toggle-countdown-beeps" aria-pressed="true">
             <span class="dot"></span>
-            Phase Announcements
+            5-Second Warning Beep
           </button>
-          <button type="button" class="toggle-chip" id="toggle-halfway" aria-pressed="true">
+          <button type="button" class="toggle-chip" id="toggle-midpoint" aria-pressed="true">
             <span class="dot"></span>
-            Halfway Cue
+            Midpoint Beep
           </button>
           <button type="button" class="toggle-chip" id="toggle-beeps" aria-pressed="true">
             <span class="dot"></span>
             Transition Beeps
           </button>
-          <button type="button" class="toggle-chip" id="toggle-ready" aria-pressed="false">
+          <button type="button" class="toggle-chip" id="toggle-ready" aria-pressed="true">
             <span class="dot"></span>
-            5s Get Ready Lead-In
+            5s Pre-start
           </button>
         </div>
       </div>
@@ -1904,14 +1850,14 @@
           <span id="timer-status-text">LIVE WORKOUT</span>
         </div>
         <div class="header-actions">
-          <select class="voice-select language-select" data-language-select aria-label="App language">
+          <select class="app-select language-select" data-language-select aria-label="App language">
             <option value="en">English</option>
             <option value="de">Deutsch</option>
           </select>
           <button type="button" class="icon-btn icon-btn--square" id="btn-fullscreen-timer" aria-label="Toggle fullscreen">
             <span class="fs-icon"></span>
           </button>
-          <button type="button" class="icon-btn" id="btn-mute-timer" aria-label="Toggle voice mute">
+          <button type="button" class="icon-btn" id="btn-mute-timer" aria-label="Toggle sound mute">
             <span class="mute-icon"></span>
             <span class="mute-label">Sound On</span>
           </button>
@@ -2002,13 +1948,6 @@
                 </svg>
                 <span id="reset-label">Reset</span>
               </button>
-              <button type="button" class="ctrl-btn ctrl-btn--row" id="btn-quick-voice-test" aria-label="Test voice">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                </svg>
-                <span>Voice Check</span>
-              </button>
             </div>
           </div>
         </div>
@@ -2097,6 +2036,7 @@
         restSec: { min: 0, max: 600, def: 10 },
         setRestSec: { min: 0, max: 900, def: 60 }
       };
+      const COUNTDOWN_PITCH_BOUNDS = { min: 400, max: 1600, def: 880 };
 
       const DEFAULT_STATE = {
         sets: 3,
@@ -2105,14 +2045,13 @@
         restSec: 10,
         setRestSec: 60,
         language: "en",
-        gender: "female",
-        voiceURI: "",
-        speechRate: 1.12,
         muted: false,
-        phaseCues: true,
-        halfwayCue: true,
+        countdownBeeps: true,
+        countdownVolume: 0.65,
+        countdownPitch: 880,
+        midpointBeep: true,
         beeps: true,
-        getReady: false,
+        preStartLeadIn: true,
         lastQuoteIndex: -1,
         lastComicIndex: -1
       };
@@ -2137,7 +2076,7 @@
         "Modern anime male runner high-fiving his glowing future self": "Anime-Illustration eines Läufers beim High-five mit seinem leuchtenden Zukunfts-Ich",
         "Install": "Installieren",
         "Toggle fullscreen": "Vollbild umschalten",
-        "Toggle voice mute": "Ton stummschalten",
+        "Toggle sound mute": "Ton stummschalten",
         "Sound On": "Ton an",
         "Muted": "Stumm",
         "Workout Blueprint": "Trainingsplan",
@@ -2161,18 +2100,14 @@
         "Work · 1 – 600s": "Belastung · 1–600 s",
         "Interval Rest": "Pause zwischen Intervallen",
         "Rest Between Sets": "Pause zwischen Sätzen",
-        "Voice Countdown (5 → 1)": "Sprach-Countdown (5 → 1)",
-        "Voice gender": "Stimme",
-        "Female": "Weiblich",
-        "Male": "Männlich",
-        "Test Voice": "Stimme testen",
-        "System Voice": "Systemstimme",
-        "Select system voice": "Systemstimme auswählen",
-        "Speech Rate": "Sprechtempo",
-        "Phase Announcements": "Phasen ansagen",
-        "Halfway Cue": "Halbzeit-Ansage",
+        "Sound Settings": "Toneinstellungen",
+        "Test Beep": "Signalton testen",
+        "Warning Beep Volume": "Lautstärke des Warntons",
+        "Warning Beep Pitch": "Tonhöhe des Warntons",
+        "5-Second Warning Beep": "Warnton bei 5 Sekunden",
+        "Midpoint Beep": "Halbzeit-Signalton",
         "Transition Beeps": "Signalton bei Wechsel",
-        "5s Get Ready Lead-In": "5-Sekunden-Vorbereitung",
+        "5s Pre-start": "5-Sekunden-Vorlauf",
         "Start Workout": "Training starten",
         "Start / Pause": "Start / Pause",
         "Fullscreen": "Vollbild",
@@ -2204,8 +2139,6 @@
         "Resume": "Fortsetzen",
         "Skip": "Überspringen",
         "Confirm Reset?": "Zurücksetzen bestätigen?",
-        "Test voice": "Stimme testen",
-        "Voice Check": "Stimme prüfen",
         "Workout Complete": "Training abgeschlossen",
         "Modern anime victory illustration": "Anime-Illustration eines sportlichen Erfolgs",
         "VICTORY MODE": "ERFOLGSMODUS",
@@ -2220,28 +2153,10 @@
         "Next Vibe & Quote": "Neues Motiv & Zitat",
         "Restart Workout": "Training wiederholen",
         "Back to Settings": "Zurück zu den Einstellungen",
-        "One": "Eins",
-        "Two": "Zwei",
-        "Three": "Drei",
-        "Four": "Vier",
-        "Five": "Fünf",
         "Get ready": "Bereit machen",
-        "Work": "Belastung",
-        "Rest": "Pause",
-        "Set rest": "Satzpause",
-        "Halfway there!": "Halbzeit! Weiter so!",
         "HALFWAY THERE — KEEP PUSHING!": "HALBZEIT — WEITER SO!",
-        "Workout complete!": "Training geschafft!",
-        "Speech API unavailable": "Sprachausgabe nicht verfügbar",
-        "Device default voice": "Geräte-Standardstimme",
-        "Your browser does not support speech synthesis. Transition beeps remain available.": "Die Sprachausgabe wird von diesem Browser nicht unterstützt. Signaltöne bleiben verfügbar.",
-        "The browser did not report a {language} voice. The device default voice will be tried with the selected language.": "Der Browser meldet keine Stimme für {language}. Die Gerätestimme wird mit der passenden Spracheinstellung versucht.",
-        "Voice playback failed ({error}). Check whether a {language} voice is installed in your device's speech settings.": "Sprachausgabe fehlgeschlagen ({error}). Prüfe, ob eine {language}-Stimme in den Geräteeinstellungen installiert ist.",
-        "The browser did not list a clearly labeled {gender} {language} voice. All available voices for this language are shown.": "Der Browser hat keine eindeutig als {gender} gekennzeichnete {language}-Stimme gemeldet. Alle verfügbaren Stimmen dieser Sprache werden angezeigt.",
         "Today": "Heute",
         "Yesterday": "Gestern",
-        "Session": "Training",
-        "Streak started": "Serie gestartet",
         "day streak": "Tage in Folge",
         "Set Rest": "Satzpause",
         "s": "s"
@@ -2311,13 +2226,12 @@
           ["btn-install-app", "Install Tabata Pulse app"],
           ["btn-fullscreen-settings", "Toggle fullscreen"],
           ["btn-fullscreen-timer", "Toggle fullscreen"],
-          ["btn-mute-settings", "Toggle voice mute"],
-          ["btn-mute-timer", "Toggle voice mute"],
+          ["btn-mute-settings", "Toggle sound mute"],
+          ["btn-mute-timer", "Toggle sound mute"],
           ["btn-prev", "Previous phase"],
           ["btn-pause-resume", "Pause workout"],
           ["btn-next", "Skip to next phase"],
           ["btn-reset", "Reset workout"],
-          ["btn-quick-voice-test", "Test voice"],
           ["comic-showcase", "Show next victory comic and quote"],
           ["history-list", "Recent completed workouts"],
           ["overall-progressbar", "Overall workout progress"]
@@ -2325,9 +2239,6 @@
         for (const [id, label] of accessibleLabels) {
           document.getElementById(id)?.setAttribute("aria-label", t(label));
         }
-        document.querySelectorAll(".segmented[role='group']").forEach((group) => {
-          group.setAttribute("aria-label", t("Voice gender"));
-        });
         document.querySelectorAll(".step-btn").forEach((button) => {
           const increasing = Number(button.dataset.delta) > 0;
           const label = button.dataset.target === "sets"
@@ -2344,7 +2255,6 @@
         document.querySelectorAll("[data-language-select]").forEach((select) => {
           select.setAttribute("aria-label", t("App language"));
         });
-        el.selectVoice.setAttribute("aria-label", t("Select system voice"));
       }
 
       const COMIC_ARTWORKS = [
@@ -2373,14 +2283,12 @@
       const PHASE_META = {
         ready: {
           label: "GET READY",
-          cue: "Get ready",
           colors: ["#8b5cf6", "#c084fc"],
           taglines: ["LOCK IN. BIG ENERGY AHEAD.", "CLEAR YOUR HEAD. LET'S GO."],
           taglinesDe: ["KONZENTRIER DICH. GLEICH GEHT'S LOS.", "KOPF FREI. AUF GEHT'S."]
         },
         work: {
           label: "WORK",
-          cue: "Work",
           colors: ["#ff4d2e", "#ff8a1f"],
           taglines: [
             "PUSH HARD. OWN IT.",
@@ -2401,7 +2309,6 @@
         },
         rest: {
           label: "REST",
-          cue: "Rest",
           colors: ["#00d4ff", "#00c49a"],
           taglines: [
             "BREATHE & RECOVER.",
@@ -2418,7 +2325,6 @@
         },
         setRest: {
           label: "SET REST",
-          cue: "Set rest",
           colors: ["#ffb703", "#fb8500"],
           taglines: [
             "GRAB WATER. RESET STRONG.",
@@ -2431,11 +2337,6 @@
             "AUFRICHTEN. TIEF DURCHATMEN."
           ]
         }
-      };
-
-      const COUNTDOWN_WORDS = {
-        en: { 5: "Five", 4: "Four", 3: "Three", 2: "Two", 1: "One" },
-        de: { 5: "Fünf", 4: "Vier", 3: "Drei", 2: "Zwei", 1: "Eins" }
       };
 
       const ICONS = {
@@ -2482,7 +2383,7 @@
             const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return { ...DEFAULT_STATE };
             const parsed = JSON.parse(raw);
-            return {
+            const loaded = {
               ...DEFAULT_STATE,
               ...parsed,
               sets: clampInt(parsed.sets, PARAM_BOUNDS.sets),
@@ -2491,16 +2392,27 @@
               restSec: clampInt(parsed.restSec, PARAM_BOUNDS.restSec),
               setRestSec: clampInt(parsed.setRestSec, PARAM_BOUNDS.setRestSec),
               language: parsed.language === "de" ? "de" : "en",
-              gender: parsed.gender === "male" ? "male" : "female",
-              speechRate: clampFloat(parsed.speechRate, 0.85, 1.4, 1.12),
               muted: Boolean(parsed.muted),
-              phaseCues: parsed.phaseCues !== false,
-              halfwayCue: parsed.halfwayCue !== false,
+              countdownBeeps: parsed.countdownBeeps !== false,
+              countdownVolume: clampFloat(parsed.countdownVolume, 0, 1, 0.65),
+              countdownPitch: clampInt(parsed.countdownPitch, COUNTDOWN_PITCH_BOUNDS),
+              midpointBeep: parsed.midpointBeep === undefined
+                ? parsed.halfwayCue !== false
+                : Boolean(parsed.midpointBeep),
               beeps: parsed.beeps !== false,
-              getReady: Boolean(parsed.getReady),
+              preStartLeadIn: parsed.preStartLeadIn === undefined
+                ? DEFAULT_STATE.preStartLeadIn
+                : Boolean(parsed.preStartLeadIn),
               lastQuoteIndex: Number.isInteger(parsed.lastQuoteIndex) ? parsed.lastQuoteIndex : -1,
               lastComicIndex: Number.isInteger(parsed.lastComicIndex) ? parsed.lastComicIndex : -1
             };
+            delete loaded.gender;
+            delete loaded.voiceURI;
+            delete loaded.speechRate;
+            delete loaded.phaseCues;
+            delete loaded.halfwayCue;
+            delete loaded.getReady;
+            return loaded;
           } catch {
             return { ...DEFAULT_STATE };
           }
@@ -2628,7 +2540,7 @@
          ==================================================================== */
       function buildQueue(cfg) {
         const queue = [];
-        if (cfg.getReady) {
+        if (cfg.preStartLeadIn) {
           queue.push({
             type: "ready",
             durationSec: 5,
@@ -2678,102 +2590,11 @@
       }
 
       /* ====================================================================
-         5. AUDIO & SPEECH CONTROLLER
+         5. AUDIO CONTROLLER
          ==================================================================== */
       const LANGUAGE_LOCALES = { en: "en-US", de: "de-DE" };
-      const LANGUAGE_NAMES = { en: "English", de: "Deutsch" };
-      const MALE_HINTS = [
-        "male", "daniel", "alex", "fred", "aaron", "arthur", "gordon", "oliver",
-        "rishi", "thomas", "albert", "bruce", "junior", "ralph", "tom", "david",
-        "mark", "george", "richard", "guy", "ryan", "christopher", "eric", "steffan",
-        "roger", "andrew", "brian", "james", "liam", "william", "matthew", "joey",
-        "justin", "lee", "malcolm", "nathan", "reed", "rocko", "eddy", "evan"
-      ];
-      const FEMALE_HINTS = [
-        "female", "samantha", "karen", "moira", "victoria", "tessa", "serena", "kate",
-        "fiona", "martha", "zoe", "allison", "ava", "susan", "zira", "hazel", "jenny",
-        "aria", "libby", "sonia", "natasha", "clara", "emily", "emma", "joanna",
-        "kendra", "kimberly", "salli", "ivy", "nicky", "kathy", "princess", "vicki",
-        "agnes", "veena", "catherine", "stephanie", "flo", "sandy", "shelley"
-      ];
-
-      function classifyVoiceGender(voice) {
-        const name = (voice.name || "").toLowerCase();
-        // Check explicit "female" / "male" first so "female" isn't matched as "male"
-        if (/\bfemale\b/.test(name)) return "female";
-        if (/\bmale\b/.test(name)) return "male";
-        for (const hint of FEMALE_HINTS) {
-          if (new RegExp(`\\b${hint}\\b`).test(name)) return "female";
-        }
-        for (const hint of MALE_HINTS) {
-          if (new RegExp(`\\b${hint}\\b`).test(name)) return "male";
-        }
-        return "unknown";
-      }
-
       const AudioController = {
-        synth: "speechSynthesis" in window ? window.speechSynthesis : null,
         audioCtx: null,
-        availableVoices: [],
-        grouped: { male: [], female: [], unknown: [] },
-        onVoicesUpdated: null,
-
-        init() {
-          if (!this.synth) return;
-          this.refreshVoices();
-          if (typeof this.synth.addEventListener === "function") {
-            this.synth.addEventListener("voiceschanged", () => this.refreshVoices());
-          } else {
-            this.synth.onvoiceschanged = () => this.refreshVoices();
-          }
-        },
-
-        refreshVoices() {
-          if (!this.synth) return;
-          const all = this.synth.getVoices() || [];
-          const languagePrefix = state.language === "de" ? "de" : "en";
-          const voices = all.filter((v) => new RegExp(`^${languagePrefix}([-_]|$)`, "i").test(v.lang || ""));
-          voices.sort((a, b) => {
-            const score = (v) => {
-              let s = 0;
-              if (state.language === "de" && /^de[-_]DE/i.test(v.lang)) s += 3;
-              else if (state.language === "en" && /^en[-_]US/i.test(v.lang)) s += 3;
-              else if (state.language === "en" && /^en[-_]GB/i.test(v.lang)) s += 2;
-              if (/google|natural|enhanced|premium/i.test(v.name)) s += 2;
-              return s;
-            };
-            return score(b) - score(a) || a.name.localeCompare(b.name);
-          });
-
-          this.availableVoices = voices;
-          this.grouped = { male: [], female: [], unknown: [] };
-          for (const v of voices) {
-            this.grouped[classifyVoiceGender(v)].push(v);
-          }
-          if (typeof this.onVoicesUpdated === "function") {
-            this.onVoicesUpdated();
-          }
-        },
-
-        getVoicesForGender(gender) {
-          const exact = this.grouped[gender] || [];
-          if (exact.length > 0) {
-            return { voices: exact, isFallback: false };
-          }
-          if (this.grouped.unknown.length > 0) {
-            return { voices: this.availableVoices, isFallback: true };
-          }
-          return { voices: this.availableVoices, isFallback: true };
-        },
-
-        resolveVoice(gender, voiceURI) {
-          if (voiceURI) {
-            const match = this.availableVoices.find((v) => v.voiceURI === voiceURI);
-            if (match) return match;
-          }
-          const { voices } = this.getVoicesForGender(gender);
-          return voices[0] || null;
-        },
 
         unlock() {
           if (!this.audioCtx) {
@@ -2792,56 +2613,17 @@
               console.warn("Unable to resume the audio context.", error);
             });
           }
-          if (this.synth?.paused) {
-            this.synth.resume();
-          }
         },
 
-        cancel() {
-          if (this.synth && (this.synth.speaking || this.synth.pending)) {
-            try {
-              this.synth.cancel();
-            } catch (error) {
-              console.warn("Unable to cancel speech synthesis.", error);
-            }
-          }
-        },
+        beep(kind = "work", { force = false } = {}) {
+          const enabled = kind === "countdown"
+            ? state.countdownBeeps
+            : kind === "halfway"
+              ? state.midpointBeep
+              : state.beeps;
+          if (state.muted || (!force && !enabled) || !this.audioCtx) return;
+          if (kind === "countdown" && state.countdownVolume === 0) return;
 
-        speak(text, { force = false, interrupt = true, rate } = {}) {
-          if (!this.synth) return;
-          if (!force && state.muted) return;
-          this.unlock();
-          if (interrupt) this.cancel();
-
-          const utter = new SpeechSynthesisUtterance(text);
-          const selectedVoice = this.resolveVoice(state.gender, state.voiceURI);
-          utter.lang = LANGUAGE_LOCALES[state.language];
-          if (selectedVoice) {
-            utter.voice = selectedVoice;
-            utter.lang = selectedVoice.lang || utter.lang;
-          }
-          utter.rate = rate ?? state.speechRate;
-          utter.pitch = 1.0;
-          utter.volume = 1.0;
-          utter.onerror = (event) => {
-            if (event.error === "canceled" || event.error === "interrupted") return;
-            el.voiceNote.textContent = t("Voice playback failed ({error}). Check whether a {language} voice is installed in your device's speech settings.", {
-              error: event.error,
-              language: LANGUAGE_NAMES[state.language]
-            });
-            el.voiceNote.hidden = false;
-          };
-
-          try {
-            if (this.synth.paused) this.synth.resume();
-            this.synth.speak(utter);
-          } catch (error) {
-            console.warn("Unable to start speech synthesis.", error);
-          }
-        },
-
-        beep(kind = "work") {
-          if (state.muted || !state.beeps || !this.audioCtx) return;
           const ctx = this.audioCtx;
           if (ctx.state !== "running") {
             ctx.resume().catch((error) => {
@@ -2849,6 +2631,7 @@
             });
           }
 
+          const volume = kind === "countdown" ? state.countdownVolume : 1;
           const playTone = (freq, startOffset, duration, gainPeak = 0.14, type = "triangle") => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -2856,7 +2639,7 @@
             osc.frequency.value = freq;
             const t = ctx.currentTime + startOffset;
             gain.gain.setValueAtTime(0.0001, t);
-            gain.gain.exponentialRampToValueAtTime(gainPeak, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(gainPeak * volume, t + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -2864,7 +2647,9 @@
             osc.stop(t + duration + 0.02);
           };
 
-          if (kind === "work") {
+          if (kind === "countdown") {
+            playTone(state.countdownPitch, 0, 0.22, 0.18, "sine");
+          } else if (kind === "work") {
             playTone(880, 0, 0.16, 0.16, "triangle");
             playTone(1174.66, 0.09, 0.18, 0.14, "sine");
           } else if (kind === "rest" || kind === "setRest") {
@@ -2984,7 +2769,7 @@
         phaseEndTime: 0,
         pausedRemainingMs: 0,
         rafId: null,
-        spokenInPhase: new Set(),
+        warningBeepPlayed: false,
         halfwayAnnounced: false,
         lastDisplayedSec: null,
         lastPhaseIndexRendered: -1,
@@ -3013,7 +2798,7 @@
           this.phaseDurationMs = phase.durationSec * 1000;
           this.phaseEndTime = performance.now() + this.phaseDurationMs;
           this.pausedRemainingMs = this.phaseDurationMs;
-          this.spokenInPhase.clear();
+          this.warningBeepPlayed = false;
           this.halfwayAnnounced = false;
           this.lastDisplayedSec = null;
           this.lastPhaseIndexRendered = -1;
@@ -3024,16 +2809,10 @@
           const taglines = state.language === "de" ? meta.taglinesDe : pool;
           this.taglineCache = taglines[(index + phase.set) % taglines.length];
 
-          AudioController.cancel();
-
           if (announce) {
             AudioController.beep(phase.type);
-            // If phase is <= 5s, avoid saying a long cue that collides with the countdown
-            if (state.phaseCues && phase.durationSec > 5) {
-              AudioController.speak(t(meta.cue), { interrupt: true });
-            } else if (phase.durationSec <= 5 && this.status === "running") {
-              // Speak initial second directly for short phases
-              this.triggerCountdown(phase.durationSec);
+            if (phase.durationSec <= 5 && this.status === "running") {
+              this.triggerWarningBeep(phase.durationSec);
             }
           }
 
@@ -3041,14 +2820,10 @@
           renderActiveFrame(this.phaseDurationMs);
         },
 
-        triggerCountdown(sec) {
-          if (sec < 1 || sec > 5) return;
-          if (this.spokenInPhase.has(sec)) return;
-          this.spokenInPhase.add(sec);
-          const word = COUNTDOWN_WORDS[state.language][sec];
-          if (word) {
-            AudioController.speak(word, { interrupt: false });
-          }
+        triggerWarningBeep(sec) {
+          if (sec < 1 || sec > 5 || this.warningBeepPlayed) return;
+          this.warningBeepPlayed = true;
+          AudioController.beep("countdown");
         },
 
         pause() {
@@ -3056,7 +2831,6 @@
           this.status = "paused";
           this.pausedRemainingMs = Math.max(0, this.phaseEndTime - performance.now());
           this.stopLoop();
-          AudioController.cancel();
           WakeLockController.release();
           renderPausedState();
         },
@@ -3066,11 +2840,6 @@
           AudioController.unlock();
           this.status = "running";
           this.phaseEndTime = performance.now() + this.pausedRemainingMs;
-          // Mark any seconds already passed so resume doesn't replay stale speech
-          const curSec = Math.ceil(this.pausedRemainingMs / 1000);
-          for (let s = 5; s > curSec; s--) {
-            this.spokenInPhase.add(s);
-          }
           WakeLockController.acquire();
           renderPausedState();
           this.scheduleTick();
@@ -3087,7 +2856,6 @@
             this.finish();
             return;
           }
-          AudioController.cancel();
           this.enterPhase(this.phaseIndex + 1, { announce: this.status === "running" });
           if (this.status === "paused") {
             renderPausedState();
@@ -3097,7 +2865,6 @@
         skipPrev() {
           if (this.status !== "running" && this.status !== "paused") return;
           const prevIdx = Math.max(0, this.phaseIndex - 1);
-          AudioController.cancel();
           this.enterPhase(prevIdx, { announce: this.status === "running" });
           if (this.status === "paused") {
             renderPausedState();
@@ -3107,7 +2874,6 @@
         resetToSettings() {
           this.stopLoop();
           this.status = "idle";
-          AudioController.cancel();
           WakeLockController.release();
           disarmResetButton();
           document.body.classList.remove("is-paused");
@@ -3120,7 +2886,6 @@
           if (this.halfwayAnnounced) return;
           this.halfwayAnnounced = true;
           AudioController.beep("halfway");
-          AudioController.speak(t("Halfway there!"), { interrupt: false });
           el.phaseTagline.textContent = t("HALFWAY THERE — KEEP PUSHING!");
           el.phaseTagline.classList.remove("is-halfway");
           void el.phaseTagline.offsetWidth;
@@ -3132,15 +2897,7 @@
           this.status = "done";
           this.lastSessionStats = History.record(state, this.totalDurationSec);
           renderHistory();
-          AudioController.cancel();
           AudioController.beep("done");
-          if (state.phaseCues) {
-            setTimeout(() => {
-              if (this.status === "done") {
-                AudioController.speak(t("Workout complete!"), { interrupt: true });
-              }
-            }, 220);
-          }
           WakeLockController.release();
           disarmResetButton();
           document.body.classList.remove("is-paused");
@@ -3156,7 +2913,7 @@
           const now = performance.now();
           let remainingMs = this.phaseEndTime - now;
 
-          // Catch up cleanly across missed phases without replaying stale speech
+          // Catch up cleanly across missed phases without replaying stale warning beeps
           while (remainingMs <= 0) {
             if (this.phaseIndex + 1 >= this.queue.length) {
               this.finish();
@@ -3167,7 +2924,7 @@
             const nextPhase = this.queue[this.phaseIndex];
             this.phaseDurationMs = nextPhase.durationSec * 1000;
             this.phaseEndTime = now + this.phaseDurationMs - overshootMs;
-            this.spokenInPhase.clear();
+            this.warningBeepPlayed = false;
             this.halfwayAnnounced = false;
             this.lastDisplayedSec = null;
             remainingMs = this.phaseEndTime - now;
@@ -3178,12 +2935,9 @@
             renderActivePhaseStatic();
           }
 
-          // Mark all seconds already elapsed as spoken so old countdown numbers never burst
           const curPhase = this.queue[this.phaseIndex];
           const curSec = Math.ceil(remainingMs / 1000);
-          for (let s = 5; s > curSec; s--) {
-            this.spokenInPhase.add(s);
-          }
+          if (curPhase && curSec < 5) this.warningBeepPlayed = true;
           if (curPhase && remainingMs < Math.floor(curPhase.durationSec / 2) * 1000 - 800) {
             this.halfwayAnnounced = true;
           }
@@ -3206,10 +2960,10 @@
             } else {
               const displaySec = Math.ceil(remainingMs / 1000);
               const phase = this.queue[this.phaseIndex];
-              // Halfway announcement for work intervals >= 14s (never collides with 5..1 countdown)
+              // Midpoint beep for work intervals >= 14 seconds.
               if (
                 phase.type === "work" &&
-                state.halfwayCue &&
+                state.midpointBeep &&
                 phase.durationSec >= 14 &&
                 !this.halfwayAnnounced
               ) {
@@ -3222,14 +2976,9 @@
                   }
                 }
               }
-              // Speak countdown 5..1 cleanly on the second boundary without stale bursts
-              if (displaySec >= 1 && displaySec <= 5 && displaySec <= phase.durationSec) {
-                const isFreshBoundary = remainingMs > (displaySec - 0.78) * 1000;
-                if (isFreshBoundary) {
-                  this.triggerCountdown(displaySec);
-                } else {
-                  this.spokenInPhase.add(displaySec);
-                }
+              if (!this.warningBeepPlayed && phase.durationSec > 5 && remainingMs <= 5000) {
+                if (remainingMs > 4200) this.triggerWarningBeep(5);
+                else this.warningBeepPlayed = true;
               }
               renderActiveFrame(remainingMs);
             }
@@ -3282,22 +3031,19 @@
         },
         btnInstallApp: document.getElementById("btn-install-app"),
         languageSelects: [...document.querySelectorAll("[data-language-select]")],
+        countdownVolume: document.getElementById("input-countdown-volume"),
+        countdownVolumeDisplay: document.getElementById("countdown-volume-display"),
+        countdownPitch: document.getElementById("input-countdown-pitch"),
+        countdownPitchDisplay: document.getElementById("countdown-pitch-display"),
         fsBtns: [
           document.getElementById("btn-fullscreen-settings"),
           document.getElementById("btn-fullscreen-timer")
         ],
-        btnGenderFemale: document.getElementById("btn-gender-female"),
-        btnGenderMale: document.getElementById("btn-gender-male"),
-        selectVoice: document.getElementById("select-voice"),
-        inputRate: document.getElementById("input-rate"),
-        rateDisplay: document.getElementById("rate-display"),
-        voiceNote: document.getElementById("voice-note"),
-        toggleCues: document.getElementById("toggle-cues"),
-        toggleHalfway: document.getElementById("toggle-halfway"),
+        toggleCountdownBeeps: document.getElementById("toggle-countdown-beeps"),
+        toggleMidpoint: document.getElementById("toggle-midpoint"),
         toggleBeeps: document.getElementById("toggle-beeps"),
         toggleReady: document.getElementById("toggle-ready"),
-        btnTestVoice: document.getElementById("btn-test-voice"),
-        btnQuickVoiceTest: document.getElementById("btn-quick-voice-test"),
+        btnTestBeep: document.getElementById("btn-test-beep"),
         btnStart: document.getElementById("btn-start"),
         muteBtns: [
           document.getElementById("btn-mute-settings"),
@@ -3374,20 +3120,19 @@
         const setWord = state.sets === 1 ? "Set" : "Sets";
         const intWord = state.intervals === 1 ? "Interval" : "Intervals";
         const setRestChunk = state.sets > 1 ? ` · ${t("Set Rest")} ${state.setRestSec}s` : "";
-        const readyChunk = state.getReady ? ` · 5s ${t("Get ready")}` : "";
+        const readyChunk = state.preStartLeadIn ? ` · 5s ${t("Get ready")}` : "";
         el.summaryText.textContent =
           `${state.sets} ${t(setWord)} × ${state.intervals} ${t(intWord)} · ${state.workSec}s / ${state.restSec}s${setRestChunk}${readyChunk}`;
 
-        el.btnGenderFemale.setAttribute("aria-pressed", String(state.gender === "female"));
-        el.btnGenderMale.setAttribute("aria-pressed", String(state.gender === "male"));
+        el.countdownVolume.value = String(state.countdownVolume);
+        el.countdownVolumeDisplay.textContent = `${Math.round(state.countdownVolume * 100)}%`;
+        el.countdownPitch.value = String(state.countdownPitch);
+        el.countdownPitchDisplay.textContent = `${state.countdownPitch} Hz`;
 
-        el.inputRate.value = String(state.speechRate);
-        el.rateDisplay.textContent = `${state.speechRate.toFixed(2)}×`;
-
-        el.toggleCues.setAttribute("aria-pressed", String(state.phaseCues));
-        el.toggleHalfway.setAttribute("aria-pressed", String(state.halfwayCue));
+        el.toggleCountdownBeeps.setAttribute("aria-pressed", String(state.countdownBeeps));
+        el.toggleMidpoint.setAttribute("aria-pressed", String(state.midpointBeep));
         el.toggleBeeps.setAttribute("aria-pressed", String(state.beeps));
-        el.toggleReady.setAttribute("aria-pressed", String(state.getReady));
+        el.toggleReady.setAttribute("aria-pressed", String(state.preStartLeadIn));
 
         renderMuteButtons();
         renderFullscreenButtons();
@@ -3471,77 +3216,13 @@
         }
       }
 
-      function renderVoiceDropdown() {
-        const select = el.selectVoice;
-        select.innerHTML = "";
-
-        if (!AudioController.synth) {
-          const opt = document.createElement("option");
-          opt.textContent = "Speech API unavailable";
-          select.appendChild(opt);
-          select.disabled = true;
-          el.voiceNote.textContent = t("Your browser does not support speech synthesis. Transition beeps remain available.");
-          el.voiceNote.hidden = false;
-          return;
-        }
-
-        const totalVoices = AudioController.availableVoices.length;
-        if (totalVoices === 0) {
-          const opt = document.createElement("option");
-          opt.value = "";
-          opt.textContent = t("Device default voice");
-          select.appendChild(opt);
-          select.disabled = true;
-          el.voiceNote.textContent = t("The browser did not report a {language} voice. The device default voice will be tried with the selected language.", {
-            language: LANGUAGE_NAMES[state.language]
-          });
-          el.voiceNote.hidden = false;
-          return;
-        }
-
-        select.disabled = false;
-        const { voices, isFallback } = AudioController.getVoicesForGender(state.gender);
-        const seen = new Set();
-        for (const v of voices) {
-          if (seen.has(v.voiceURI)) continue;
-          seen.add(v.voiceURI);
-          const opt = document.createElement("option");
-          opt.value = v.voiceURI;
-          opt.textContent = `${v.name} (${v.lang})`;
-          select.appendChild(opt);
-        }
-
-        const hasSaved = [...select.options].some((o) => o.value === state.voiceURI);
-        if (hasSaved) {
-          select.value = state.voiceURI;
-        } else {
-          select.selectedIndex = 0;
-          state.voiceURI = select.value;
-        }
-
-        if (isFallback) {
-          const wanted = t(state.gender === "male" ? "Male" : "Female").toLowerCase();
-          el.voiceNote.textContent = t("The browser did not list a clearly labeled {gender} {language} voice. All available voices for this language are shown.", {
-            gender: wanted,
-            language: LANGUAGE_NAMES[state.language]
-          });
-          el.voiceNote.hidden = false;
-        } else {
-          el.voiceNote.hidden = true;
-        }
-      }
-
       function changeLanguage(language) {
         if (language !== "en" && language !== "de") return;
         if (state.language === language) return;
-        AudioController.cancel();
         state.language = language;
-        state.voiceURI = "";
         Storage.save(state);
         applyLanguage();
-        AudioController.refreshVoices();
         syncSettingsUI();
-        renderVoiceDropdown();
         renderHistory();
 
         if (Engine.status === "running" || Engine.status === "paused") {
@@ -3751,8 +3432,7 @@
 
       function toggleMute() {
         state.muted = !state.muted;
-        if (state.muted) AudioController.cancel();
-        else AudioController.unlock();
+        if (!state.muted) AudioController.unlock();
         Storage.save(state);
         renderMuteButtons();
       }
@@ -3763,12 +3443,9 @@
         syncSettingsUI();
       }
 
-      function testVoice() {
+      function testBeep() {
         AudioController.unlock();
-        const phrase = state.language === "de"
-          ? "Fünf, vier, drei, zwei, eins. Los!"
-          : "Five, four, three, two, one. Go!";
-        AudioController.speak(phrase, { force: true, interrupt: true });
+        AudioController.beep("countdown", { force: true });
       }
 
       /* ====================================================================
@@ -3830,41 +3507,29 @@
           });
         });
 
-        // Gender selector
-        [el.btnGenderFemale, el.btnGenderMale].forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const nextGender = btn.dataset.gender;
-            if (state.gender === nextGender) return;
-            state.gender = nextGender;
-            state.voiceURI = "";
-            Storage.save(state);
-            syncSettingsUI();
-            renderVoiceDropdown();
-          });
+        el.countdownVolume.addEventListener("input", () => {
+          state.countdownVolume = clampFloat(el.countdownVolume.value, 0, 1, 0.65);
+          el.countdownVolumeDisplay.textContent = `${Math.round(state.countdownVolume * 100)}%`;
+          Storage.save(state);
         });
-
-        // Specific system voice dropdown
-        el.selectVoice.addEventListener("change", () => {
-          state.voiceURI = el.selectVoice.value;
+        el.countdownPitch.addEventListener("input", () => {
+          state.countdownPitch = clampInt(el.countdownPitch.value, COUNTDOWN_PITCH_BOUNDS);
+          el.countdownPitchDisplay.textContent = `${state.countdownPitch} Hz`;
           Storage.save(state);
         });
 
-        // Speech rate slider
-        el.inputRate.addEventListener("input", () => {
-          state.speechRate = clampFloat(el.inputRate.value, 0.85, 1.4, 1.12);
-          el.rateDisplay.textContent = `${state.speechRate.toFixed(2)}×`;
-          Storage.save(state);
-        });
-
-        // Toggles
-        el.toggleCues.addEventListener("click", () => {
-          state.phaseCues = !state.phaseCues;
+        el.toggleCountdownBeeps.addEventListener("click", () => {
+          state.countdownBeeps = !state.countdownBeeps;
+          if (state.countdownBeeps) {
+            AudioController.unlock();
+            AudioController.beep("countdown");
+          }
           Storage.save(state);
           syncSettingsUI();
         });
-        el.toggleHalfway.addEventListener("click", () => {
-          state.halfwayCue = !state.halfwayCue;
-          if (state.halfwayCue) {
+        el.toggleMidpoint.addEventListener("click", () => {
+          state.midpointBeep = !state.midpointBeep;
+          if (state.midpointBeep) {
             AudioController.unlock();
             AudioController.beep("halfway");
           }
@@ -3881,15 +3546,14 @@
           syncSettingsUI();
         });
         el.toggleReady.addEventListener("click", () => {
-          state.getReady = !state.getReady;
+          state.preStartLeadIn = !state.preStartLeadIn;
           Storage.save(state);
           syncSettingsUI();
         });
 
-        // Voice test, mute, fullscreen, PWA install & history clear
-        el.btnTestVoice.addEventListener("click", testVoice);
-        el.btnQuickVoiceTest.addEventListener("click", testVoice);
-        [el.btnStart, el.btnRestart, el.btnTestVoice, el.btnQuickVoiceTest].forEach((btn) => {
+        // Beep test, mute, fullscreen, PWA install & history clear
+        el.btnTestBeep.addEventListener("click", testBeep);
+        [el.btnStart, el.btnRestart, el.btnTestBeep].forEach((btn) => {
           btn.addEventListener("pointerdown", () => AudioController.unlock(), { passive: true });
         });
         el.muteBtns.forEach((btn) => btn.addEventListener("click", toggleMute));
@@ -3962,12 +3626,9 @@
       /* ====================================================================
          10. INITIALIZATION
          ==================================================================== */
-      AudioController.onVoicesUpdated = renderVoiceDropdown;
-      AudioController.init();
       PWAController.init();
       applyLanguage();
       syncSettingsUI();
-      renderVoiceDropdown();
       renderHistory();
       bindEvents();
     })();
