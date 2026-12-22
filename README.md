@@ -6,10 +6,10 @@ Progressive Web App (PWA).
 ## Deploy with GitHub Pages
 
 1. Push this repository to GitHub on the `main` branch.
-2. In the repository, open **Settings → Pages** and select **GitHub Actions**
-   as the build and deployment source.
-3. The workflow deploys the app after each push. Its public URL appears in the
-   **Actions** tab after the first successful deployment.
+2. In the repository, open **Settings → Pages** and select **Deploy from a
+   branch**, then choose `main` and `/(root)`.
+3. GitHub Pages publishes the app from the repository root. The public URL is
+   shown in **Settings → Pages**.
 
 The app uses relative asset paths, so it works both at a GitHub Pages project
 URL and when served from the repository root.
