@@ -2505,7 +2505,7 @@
             if (match) return match;
           }
           const { voices } = this.getVoicesForGender(gender);
-          return voices[0] || this.englishVoices[0] || null;
+          return voices[0] || this.englishVoices[0] || this.synth?.getVoices()[0] || null;
         },
 
         unlock() {
@@ -2531,11 +2531,11 @@
         },
 
         cancel() {
-          if (this.synth) {
+          if (this.synth && (this.synth.speaking || this.synth.pending)) {
             try {
               this.synth.cancel();
-            } catch {
-              // Ignore
+            } catch (error) {
+              console.warn("Unable to cancel speech synthesis.", error);
             }
           }
         },
@@ -2557,6 +2557,12 @@
           utter.rate = rate ?? state.speechRate;
           utter.pitch = 1.0;
           utter.volume = 1.0;
+          utter.onerror = (event) => {
+            if (event.error === "canceled" || event.error === "interrupted") return;
+            el.voiceNote.textContent =
+              `Voice playback failed (${event.error}). Check that an English voice is available in your device's speech settings.`;
+            el.voiceNote.hidden = false;
+          };
 
           try {
             if (this.synth.paused) this.synth.resume();
@@ -3213,11 +3219,11 @@
         if (totalEng === 0) {
           const opt = document.createElement("option");
           opt.value = "";
-          opt.textContent = "Browser default English voice";
+          opt.textContent = "Device default voice";
           select.appendChild(opt);
           select.disabled = true;
           el.voiceNote.textContent =
-            "No named English voices were reported yet. Default English synthesis will be used.";
+            "No English voice was reported by the browser. The device default voice will be tried.";
           el.voiceNote.hidden = false;
           return;
         }
