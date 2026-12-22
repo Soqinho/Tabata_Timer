@@ -631,6 +631,12 @@
     .voice-select:focus {
       border-color: var(--accent);
     }
+    .language-select {
+      width: auto;
+      min-width: 100px;
+      padding-left: 12px;
+      padding-right: 30px;
+    }
     .voice-select option {
       background: #141822;
       color: #f5f7fb;
@@ -1661,6 +1667,10 @@
           </div>
         </div>
         <div class="header-actions">
+          <select class="voice-select language-select" data-language-select aria-label="App language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+          </select>
           <button type="button" class="icon-btn icon-btn--install" id="btn-install-app" hidden aria-label="Install Tabata Pulse app">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1776,7 +1786,7 @@
               <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
               <line x1="12" x2="12" y1="19" y2="22" />
             </svg>
-            English Voice Countdown (5 → 1)
+            Voice Countdown (5 → 1)
           </h2>
         </div>
 
@@ -1798,7 +1808,7 @@
         <div class="voice-row-grid">
           <div class="field-group">
             <label class="field-label" for="select-voice">System Voice</label>
-            <select id="select-voice" class="voice-select" aria-label="Select English system voice"></select>
+            <select id="select-voice" class="voice-select" aria-label="Select system voice"></select>
           </div>
           <div class="field-group">
             <label class="field-label" for="input-rate">
@@ -1894,6 +1904,10 @@
           <span id="timer-status-text">LIVE WORKOUT</span>
         </div>
         <div class="header-actions">
+          <select class="voice-select language-select" data-language-select aria-label="App language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+          </select>
           <button type="button" class="icon-btn icon-btn--square" id="btn-fullscreen-timer" aria-label="Toggle fullscreen">
             <span class="fs-icon"></span>
           </button>
@@ -2090,6 +2104,7 @@
         workSec: 20,
         restSec: 10,
         setRestSec: 60,
+        language: "en",
         gender: "female",
         voiceURI: "",
         speechRate: 1.12,
@@ -2101,6 +2116,236 @@
         lastQuoteIndex: -1,
         lastComicIndex: -1
       };
+
+      const GERMAN_TEXT = {
+        "High-Intensity Timer": "Hochintensiver Intervalltimer",
+        "Workout Settings": "Trainingseinstellungen",
+        "Active Tabata Timer": "Aktiver Tabata-Timer",
+        "Install Tabata Pulse app": "Tabata Pulse installieren",
+        "App language": "App-Sprache",
+        "Enter fullscreen": "Vollbild aktivieren",
+        "Exit fullscreen": "Vollbild beenden",
+        "Previous phase": "Vorherige Phase",
+        "Skip to next phase": "Zur nächsten Phase",
+        "Reset workout": "Training zurücksetzen",
+        "Show next victory comic and quote": "Nächstes Erfolgsmotiv und Zitat anzeigen",
+        "Recent completed workouts": "Zuletzt absolvierte Trainings",
+        "Overall workout progress": "Gesamtfortschritt des Trainings",
+        "Modern anime athletic woman celebrating with a joyful peace sign and towel": "Anime-Illustration einer sportlichen Frau, die mit Peace-Zeichen und Handtuch jubelt",
+        "Modern anime athletic man raising a glowing fist triumphantly": "Anime-Illustration eines sportlichen Mannes, der triumphierend die Faust hebt",
+        "Modern anime female sprinter standing triumphantly on glowing stairs": "Anime-Illustration einer Sprinterin auf leuchtenden Treppenstufen",
+        "Modern anime male runner high-fiving his glowing future self": "Anime-Illustration eines Läufers beim High-five mit seinem leuchtenden Zukunfts-Ich",
+        "Install": "Installieren",
+        "Toggle fullscreen": "Vollbild umschalten",
+        "Toggle voice mute": "Ton stummschalten",
+        "Sound On": "Ton an",
+        "Muted": "Stumm",
+        "Workout Blueprint": "Trainingsplan",
+        "Total Time": "Gesamtzeit",
+        "Sets": "Sätze",
+        "Set": "Satz",
+        "Decrease sets": "Sätze verringern",
+        "Increase sets": "Sätze erhöhen",
+        "Decrease intervals": "Intervalle verringern",
+        "Increase intervals": "Intervalle erhöhen",
+        "Decrease interval duration by 5 seconds": "Intervall-Dauer um 5 Sekunden verringern",
+        "Increase interval duration by 5 seconds": "Intervall-Dauer um 5 Sekunden erhöhen",
+        "Decrease interval rest by 5 seconds": "Pause um 5 Sekunden verkürzen",
+        "Increase interval rest by 5 seconds": "Pause um 5 Sekunden verlängern",
+        "Decrease rest between sets by 5 seconds": "Satzpause um 5 Sekunden verkürzen",
+        "Increase rest between sets by 5 seconds": "Satzpause um 5 Sekunden verlängern",
+        "Intervals / Set": "Intervalle pro Satz",
+        "Interval": "Intervall",
+        "Intervals": "Intervalle",
+        "Interval Duration": "Intervall-Dauer",
+        "Work · 1 – 600s": "Belastung · 1–600 s",
+        "Interval Rest": "Pause zwischen Intervallen",
+        "Rest Between Sets": "Pause zwischen Sätzen",
+        "Voice Countdown (5 → 1)": "Sprach-Countdown (5 → 1)",
+        "Voice gender": "Stimme",
+        "Female": "Weiblich",
+        "Male": "Männlich",
+        "Test Voice": "Stimme testen",
+        "System Voice": "Systemstimme",
+        "Select system voice": "Systemstimme auswählen",
+        "Speech Rate": "Sprechtempo",
+        "Phase Announcements": "Phasen ansagen",
+        "Halfway Cue": "Halbzeit-Ansage",
+        "Transition Beeps": "Signalton bei Wechsel",
+        "5s Get Ready Lead-In": "5-Sekunden-Vorbereitung",
+        "Start Workout": "Training starten",
+        "Start / Pause": "Start / Pause",
+        "Fullscreen": "Vollbild",
+        "Mute": "Stumm",
+        "Skip Phase": "Phase überspringen",
+        "Reset": "Zurücksetzen",
+        "Training History": "Trainingsverlauf",
+        "Clear": "Löschen",
+        "Confirm?": "Bestätigen?",
+        "Streak": "Serie",
+        "This Week": "Diese Woche",
+        "Workouts": "Trainings",
+        "Complete your first workout to start tracking your streak!": "Absolviere dein erstes Training, um deine Serie zu verfolgen!",
+        "LIVE WORKOUT": "TRAINING LÄUFT",
+        "PAUSED": "PAUSIERT",
+        "WORK": "BELASTUNG",
+        "REST": "PAUSE",
+        "GET READY": "BEREIT MACHEN",
+        "SET REST": "Satzpause",
+        "SECONDS": "SEKUNDEN",
+        "SECOND": "SEKUNDE",
+        "Up next:": "Als Nächstes:",
+        "Finish Line!": "Geschafft!",
+        "Left": "Übrig",
+        "Finish": "Ende",
+        "Prev": "Zurück",
+        "Pause workout": "Training pausieren",
+        "Pause": "Pause",
+        "Resume": "Fortsetzen",
+        "Skip": "Überspringen",
+        "Confirm Reset?": "Zurücksetzen bestätigen?",
+        "Test voice": "Stimme testen",
+        "Voice Check": "Stimme prüfen",
+        "Workout Complete": "Training abgeschlossen",
+        "Modern anime victory illustration": "Anime-Illustration eines sportlichen Erfolgs",
+        "VICTORY MODE": "ERFOLGSMODUS",
+        "VICTORY ENERGY": "SIEGESENERGIE",
+        "HERO MODE UNLOCKED": "HELDENMODUS FREIGESCHALTET",
+        "STAIRS: DEFEATED": "TREPPEN: BESIEGT",
+        "FUTURE SELF APPROVED": "ZUKUNFTS-ICH IST STOLZ",
+        "WORKOUT COMPLETE!": "TRAINING GESCHAFFT!",
+        "Every rep counted. Time to hydrate and soak in the win.": "Jede Wiederholung zählt. Trink etwas und genieß deinen Erfolg.",
+        "Streak started!": "Serie gestartet!",
+        "Fuel For Your Next Session": "Motivation fürs nächste Training",
+        "Next Vibe & Quote": "Neues Motiv & Zitat",
+        "Restart Workout": "Training wiederholen",
+        "Back to Settings": "Zurück zu den Einstellungen",
+        "One": "Eins",
+        "Two": "Zwei",
+        "Three": "Drei",
+        "Four": "Vier",
+        "Five": "Fünf",
+        "Get ready": "Bereit machen",
+        "Work": "Belastung",
+        "Rest": "Pause",
+        "Set rest": "Satzpause",
+        "Halfway there!": "Halbzeit! Weiter so!",
+        "HALFWAY THERE — KEEP PUSHING!": "HALBZEIT — WEITER SO!",
+        "Workout complete!": "Training geschafft!",
+        "Speech API unavailable": "Sprachausgabe nicht verfügbar",
+        "Device default voice": "Geräte-Standardstimme",
+        "Your browser does not support speech synthesis. Transition beeps remain available.": "Die Sprachausgabe wird von diesem Browser nicht unterstützt. Signaltöne bleiben verfügbar.",
+        "The browser did not report a {language} voice. The device default voice will be tried with the selected language.": "Der Browser meldet keine Stimme für {language}. Die Gerätestimme wird mit der passenden Spracheinstellung versucht.",
+        "Voice playback failed ({error}). Check whether a {language} voice is installed in your device's speech settings.": "Sprachausgabe fehlgeschlagen ({error}). Prüfe, ob eine {language}-Stimme in den Geräteeinstellungen installiert ist.",
+        "The browser did not list a clearly labeled {gender} {language} voice. All available voices for this language are shown.": "Der Browser hat keine eindeutig als {gender} gekennzeichnete {language}-Stimme gemeldet. Alle verfügbaren Stimmen dieser Sprache werden angezeigt.",
+        "Today": "Heute",
+        "Yesterday": "Gestern",
+        "Session": "Training",
+        "Streak started": "Serie gestartet",
+        "day streak": "Tage in Folge",
+        "Set Rest": "Satzpause",
+        "s": "s"
+      };
+
+      const GERMAN_QUOTES = [
+        "Dein zukünftiges Ich gibt dir gerade ein High-five. Bis zum nächsten Training!",
+        "Beine: 0. Du: 1. Bereit für die Revanche?",
+        "Du hast Tabata nicht nur überstanden – du hast der Schwerkraft getrotzt und gewonnen.",
+        "Achtung: Die Treppen von morgen werden dich respektieren.",
+        "Kaffee ist toll, aber die eigenen Ausreden zu besiegen fühlt sich besser an.",
+        "Training geschafft! Dein Sofa ist stolz, dass du es dir verdient hast.",
+        "Überraschung: Du bist viel stärker, als dein Kopf bei Intervall 6 behauptet hat.",
+        "Erholen, auftanken, wiederholen. Gleiche Zeit nächste Runde?",
+        "War's anstrengend? Glückwunsch – dein nächstes Level wird freigeschaltet.",
+        "Du bist angetreten, hast alles gegeben und nicht mit dem Timer verhandelt.",
+        "Endorphine freigeschaltet! Heute bist du offiziell nicht zu stoppen.",
+        "Dein Herzschlag hat diesem Training gerade fünf Sterne gegeben.",
+        "Eilmeldung: Sportler gibt nicht auf und gewinnt den Tag.",
+        "Jeder Einsatz heute ist eine Investition in deine nächste Bestleistung.",
+        "Gute Nachricht: Das Schwere ist vorbei. Noch besser: Du hast es gerockt.",
+        "Fühlt sich „geschafft“ nicht gut an? Heb dir das Gefühl fürs nächste Training auf.",
+        "Disziplin kam herein und hat die Lautstärke aufgedreht.",
+        "High-five an deine Lunge – Überstunden gemacht und abgeliefert.",
+        "Das Aufwärmen fürs nächste Training ist jetzt schon nervös.",
+        "Beständigkeit schlägt Perfektion. Bis zum nächsten Mal!"
+      ];
+
+      function t(text, values = {}) {
+        let translated = state.language === "de" ? (GERMAN_TEXT[text] || text) : text;
+        for (const [key, value] of Object.entries(values)) {
+          translated = translated.replace(`{${key}}`, value);
+        }
+        return translated;
+      }
+
+      let staticTextNodes = null;
+      function applyLanguage() {
+        document.documentElement.lang = state.language;
+        document.title = state.language === "de"
+          ? "Tabata Pulse — Intervalltimer"
+          : "Tabata Pulse — Interval Timer";
+        document.querySelectorAll("[data-language-select]").forEach((select) => {
+          select.value = state.language;
+        });
+
+        if (!staticTextNodes) {
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          staticTextNodes = [];
+          while (walker.nextNode()) {
+            const node = walker.currentNode;
+            if (node.parentElement?.closest("script, style")) continue;
+            const original = node.nodeValue || "";
+            if (original.trim()) staticTextNodes.push({ node, original });
+          }
+        }
+        for (const { node, original } of staticTextNodes) {
+          const text = original.trim();
+          const translated = t(text);
+          node.nodeValue = original.replace(text, translated);
+        }
+
+        const accessibleLabels = [
+          ["view-settings", "Workout Settings"],
+          ["view-timer", "Active Tabata Timer"],
+          ["view-done", "Workout Complete"],
+          ["btn-install-app", "Install Tabata Pulse app"],
+          ["btn-fullscreen-settings", "Toggle fullscreen"],
+          ["btn-fullscreen-timer", "Toggle fullscreen"],
+          ["btn-mute-settings", "Toggle voice mute"],
+          ["btn-mute-timer", "Toggle voice mute"],
+          ["btn-prev", "Previous phase"],
+          ["btn-pause-resume", "Pause workout"],
+          ["btn-next", "Skip to next phase"],
+          ["btn-reset", "Reset workout"],
+          ["btn-quick-voice-test", "Test voice"],
+          ["comic-showcase", "Show next victory comic and quote"],
+          ["history-list", "Recent completed workouts"],
+          ["overall-progressbar", "Overall workout progress"]
+        ];
+        for (const [id, label] of accessibleLabels) {
+          document.getElementById(id)?.setAttribute("aria-label", t(label));
+        }
+        document.querySelectorAll(".segmented[role='group']").forEach((group) => {
+          group.setAttribute("aria-label", t("Voice gender"));
+        });
+        document.querySelectorAll(".step-btn").forEach((button) => {
+          const increasing = Number(button.dataset.delta) > 0;
+          const label = button.dataset.target === "sets"
+            ? increasing ? "Increase sets" : "Decrease sets"
+            : button.dataset.target === "intervals"
+              ? increasing ? "Increase intervals" : "Decrease intervals"
+              : button.dataset.target === "workSec"
+                ? increasing ? "Increase interval duration by 5 seconds" : "Decrease interval duration by 5 seconds"
+                : button.dataset.target === "restSec"
+                  ? increasing ? "Increase interval rest by 5 seconds" : "Decrease interval rest by 5 seconds"
+                  : increasing ? "Increase rest between sets by 5 seconds" : "Decrease rest between sets by 5 seconds";
+          button.setAttribute("aria-label", t(label));
+        });
+        document.querySelectorAll("[data-language-select]").forEach((select) => {
+          select.setAttribute("aria-label", t("App language"));
+        });
+        el.selectVoice.setAttribute("aria-label", t("Select system voice"));
+      }
 
       const COMIC_ARTWORKS = [
         {
@@ -2130,7 +2375,8 @@
           label: "GET READY",
           cue: "Get ready",
           colors: ["#8b5cf6", "#c084fc"],
-          taglines: ["LOCK IN. BIG ENERGY AHEAD.", "CLEAR YOUR HEAD. LET'S GO."]
+          taglines: ["LOCK IN. BIG ENERGY AHEAD.", "CLEAR YOUR HEAD. LET'S GO."],
+          taglinesDe: ["KONZENTRIER DICH. GLEICH GEHT'S LOS.", "KOPF FREI. AUF GEHT'S."]
         },
         work: {
           label: "WORK",
@@ -2143,6 +2389,14 @@
             "STRONG PACE. SHARP FORM.",
             "MAKE THIS ROUND COUNT.",
             "UNSTOPPABLE MOMENTUM."
+          ],
+          taglinesDe: [
+            "GIB ALLES. DU SCHAFFST DAS.",
+            "VOLLER EINSATZ — KEINE AUSREDEN.",
+            "BLEIB STARK, AUCH WENN'S BRENNT.",
+            "STARKES TEMPO. SAUBERE TECHNIK.",
+            "MACH DIESE RUNDE ZU DEINER.",
+            "NICHT ZU STOPPEN."
           ]
         },
         rest: {
@@ -2154,6 +2408,12 @@
             "SLOW THE BREATH. STAY READY.",
             "SHAKE IT OUT.",
             "RESET FOR THE NEXT STRIKE."
+          ],
+          taglinesDe: [
+            "ATMEN UND ERHOLEN.",
+            "RUHIG ATMEN. BEREIT BLEIBEN.",
+            "LOCKER MACHEN.",
+            "KRAFT FÜR DIE NÄCHSTE RUNDE SAMMELN."
           ]
         },
         setRest: {
@@ -2164,16 +2424,18 @@
             "GRAB WATER. RESET STRONG.",
             "BIG RECOVER. BIGGER NEXT SET.",
             "STAND TALL. DEEP BREATHS."
+          ],
+          taglinesDe: [
+            "TRINK EINEN SCHLUCK. SAMMEL DICH.",
+            "GUT ERHOLEN. NOCH STÄRKER WEITER.",
+            "AUFRICHTEN. TIEF DURCHATMEN."
           ]
         }
       };
 
       const COUNTDOWN_WORDS = {
-        5: "Five",
-        4: "Four",
-        3: "Three",
-        2: "Two",
-        1: "One"
+        en: { 5: "Five", 4: "Four", 3: "Three", 2: "Two", 1: "One" },
+        de: { 5: "Fünf", 4: "Vier", 3: "Drei", 2: "Zwei", 1: "Eins" }
       };
 
       const ICONS = {
@@ -2228,6 +2490,7 @@
               workSec: clampInt(parsed.workSec, PARAM_BOUNDS.workSec),
               restSec: clampInt(parsed.restSec, PARAM_BOUNDS.restSec),
               setRestSec: clampInt(parsed.setRestSec, PARAM_BOUNDS.setRestSec),
+              language: parsed.language === "de" ? "de" : "en",
               gender: parsed.gender === "male" ? "male" : "female",
               speechRate: clampFloat(parsed.speechRate, 0.85, 1.4, 1.12),
               muted: Boolean(parsed.muted),
@@ -2329,11 +2592,12 @@
           const todayKey = this.dayKey(Date.now());
           const yday = new Date();
           yday.setDate(yday.getDate() - 1);
-          const timeStr = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          const locale = LANGUAGE_LOCALES[state.language];
+          const timeStr = d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
           const k = this.dayKey(ts);
-          if (k === todayKey) return `Today, ${timeStr}`;
-          if (k === this.dayKey(yday.getTime())) return `Yesterday, ${timeStr}`;
-          const dateStr = d.toLocaleDateString([], { month: "short", day: "numeric" });
+          if (k === todayKey) return `${t("Today")}, ${timeStr}`;
+          if (k === this.dayKey(yday.getTime())) return `${t("Yesterday")}, ${timeStr}`;
+          const dateStr = d.toLocaleDateString(locale, { month: "short", day: "numeric" });
           return `${dateStr}, ${timeStr}`;
         }
       };
@@ -2414,8 +2678,10 @@
       }
 
       /* ====================================================================
-         5. AUDIO & ENGLISH SPEECH CONTROLLER
+         5. AUDIO & SPEECH CONTROLLER
          ==================================================================== */
+      const LANGUAGE_LOCALES = { en: "en-US", de: "de-DE" };
+      const LANGUAGE_NAMES = { en: "English", de: "Deutsch" };
       const MALE_HINTS = [
         "male", "daniel", "alex", "fred", "aaron", "arthur", "gordon", "oliver",
         "rishi", "thomas", "albert", "bruce", "junior", "ralph", "tom", "david",
@@ -2448,7 +2714,7 @@
       const AudioController = {
         synth: "speechSynthesis" in window ? window.speechSynthesis : null,
         audioCtx: null,
-        englishVoices: [],
+        availableVoices: [],
         grouped: { male: [], female: [], unknown: [] },
         onVoicesUpdated: null,
 
@@ -2465,22 +2731,23 @@
         refreshVoices() {
           if (!this.synth) return;
           const all = this.synth.getVoices() || [];
-          const eng = all.filter((v) => /^en([-_]|$)/i.test(v.lang || ""));
-          // Prioritize en-US / en-GB & natural voices
-          eng.sort((a, b) => {
+          const languagePrefix = state.language === "de" ? "de" : "en";
+          const voices = all.filter((v) => new RegExp(`^${languagePrefix}([-_]|$)`, "i").test(v.lang || ""));
+          voices.sort((a, b) => {
             const score = (v) => {
               let s = 0;
-              if (/^en[-_]US/i.test(v.lang)) s += 3;
-              else if (/^en[-_]GB/i.test(v.lang)) s += 2;
+              if (state.language === "de" && /^de[-_]DE/i.test(v.lang)) s += 3;
+              else if (state.language === "en" && /^en[-_]US/i.test(v.lang)) s += 3;
+              else if (state.language === "en" && /^en[-_]GB/i.test(v.lang)) s += 2;
               if (/google|natural|enhanced|premium/i.test(v.name)) s += 2;
               return s;
             };
             return score(b) - score(a) || a.name.localeCompare(b.name);
           });
 
-          this.englishVoices = eng;
+          this.availableVoices = voices;
           this.grouped = { male: [], female: [], unknown: [] };
-          for (const v of eng) {
+          for (const v of voices) {
             this.grouped[classifyVoiceGender(v)].push(v);
           }
           if (typeof this.onVoicesUpdated === "function") {
@@ -2494,18 +2761,18 @@
             return { voices: exact, isFallback: false };
           }
           if (this.grouped.unknown.length > 0) {
-            return { voices: [...this.grouped.unknown, ...this.englishVoices], isFallback: true };
+            return { voices: this.availableVoices, isFallback: true };
           }
-          return { voices: this.englishVoices, isFallback: true };
+          return { voices: this.availableVoices, isFallback: true };
         },
 
         resolveVoice(gender, voiceURI) {
           if (voiceURI) {
-            const match = this.englishVoices.find((v) => v.voiceURI === voiceURI);
+            const match = this.availableVoices.find((v) => v.voiceURI === voiceURI);
             if (match) return match;
           }
           const { voices } = this.getVoicesForGender(gender);
-          return voices[0] || this.englishVoices[0] || this.synth?.getVoices()[0] || null;
+          return voices[0] || null;
         },
 
         unlock() {
@@ -2548,19 +2815,20 @@
 
           const utter = new SpeechSynthesisUtterance(text);
           const selectedVoice = this.resolveVoice(state.gender, state.voiceURI);
+          utter.lang = LANGUAGE_LOCALES[state.language];
           if (selectedVoice) {
             utter.voice = selectedVoice;
-            utter.lang = selectedVoice.lang || "en-US";
-          } else {
-            utter.lang = "en-US";
+            utter.lang = selectedVoice.lang || utter.lang;
           }
           utter.rate = rate ?? state.speechRate;
           utter.pitch = 1.0;
           utter.volume = 1.0;
           utter.onerror = (event) => {
             if (event.error === "canceled" || event.error === "interrupted") return;
-            el.voiceNote.textContent =
-              `Voice playback failed (${event.error}). Check that an English voice is available in your device's speech settings.`;
+            el.voiceNote.textContent = t("Voice playback failed ({error}). Check whether a {language} voice is installed in your device's speech settings.", {
+              error: event.error,
+              language: LANGUAGE_NAMES[state.language]
+            });
             el.voiceNote.hidden = false;
           };
 
@@ -2753,7 +3021,8 @@
 
           const meta = PHASE_META[phase.type];
           const pool = meta.taglines;
-          this.taglineCache = pool[(index + phase.set) % pool.length];
+          const taglines = state.language === "de" ? meta.taglinesDe : pool;
+          this.taglineCache = taglines[(index + phase.set) % taglines.length];
 
           AudioController.cancel();
 
@@ -2761,7 +3030,7 @@
             AudioController.beep(phase.type);
             // If phase is <= 5s, avoid saying a long cue that collides with the countdown
             if (state.phaseCues && phase.durationSec > 5) {
-              AudioController.speak(meta.cue, { interrupt: true });
+              AudioController.speak(t(meta.cue), { interrupt: true });
             } else if (phase.durationSec <= 5 && this.status === "running") {
               // Speak initial second directly for short phases
               this.triggerCountdown(phase.durationSec);
@@ -2776,7 +3045,7 @@
           if (sec < 1 || sec > 5) return;
           if (this.spokenInPhase.has(sec)) return;
           this.spokenInPhase.add(sec);
-          const word = COUNTDOWN_WORDS[sec];
+          const word = COUNTDOWN_WORDS[state.language][sec];
           if (word) {
             AudioController.speak(word, { interrupt: false });
           }
@@ -2851,8 +3120,8 @@
           if (this.halfwayAnnounced) return;
           this.halfwayAnnounced = true;
           AudioController.beep("halfway");
-          AudioController.speak("Halfway there!", { interrupt: false });
-          el.phaseTagline.textContent = "HALFWAY THERE — KEEP PUSHING!";
+          AudioController.speak(t("Halfway there!"), { interrupt: false });
+          el.phaseTagline.textContent = t("HALFWAY THERE — KEEP PUSHING!");
           el.phaseTagline.classList.remove("is-halfway");
           void el.phaseTagline.offsetWidth;
           el.phaseTagline.classList.add("is-halfway");
@@ -2868,7 +3137,7 @@
           if (state.phaseCues) {
             setTimeout(() => {
               if (this.status === "done") {
-                AudioController.speak("Workout complete!", { interrupt: true });
+                AudioController.speak(t("Workout complete!"), { interrupt: true });
               }
             }, 220);
           }
@@ -2904,7 +3173,8 @@
             remainingMs = this.phaseEndTime - now;
 
             const meta = PHASE_META[nextPhase.type];
-            this.taglineCache = meta.taglines[(this.phaseIndex + nextPhase.set) % meta.taglines.length];
+            const taglines = state.language === "de" ? meta.taglinesDe : meta.taglines;
+            this.taglineCache = taglines[(this.phaseIndex + nextPhase.set) % taglines.length];
             renderActivePhaseStatic();
           }
 
@@ -3011,6 +3281,7 @@
           setRestSec: document.getElementById("input-setRestSec")
         },
         btnInstallApp: document.getElementById("btn-install-app"),
+        languageSelects: [...document.querySelectorAll("[data-language-select]")],
         fsBtns: [
           document.getElementById("btn-fullscreen-settings"),
           document.getElementById("btn-fullscreen-timer")
@@ -3102,10 +3373,10 @@
 
         const setWord = state.sets === 1 ? "Set" : "Sets";
         const intWord = state.intervals === 1 ? "Interval" : "Intervals";
-        const setRestChunk = state.sets > 1 ? ` · Set Rest ${state.setRestSec}s` : "";
-        const readyChunk = state.getReady ? " · 5s Ready" : "";
+        const setRestChunk = state.sets > 1 ? ` · ${t("Set Rest")} ${state.setRestSec}s` : "";
+        const readyChunk = state.getReady ? ` · 5s ${t("Get ready")}` : "";
         el.summaryText.textContent =
-          `${state.sets} ${setWord} × ${state.intervals} ${intWord} · ${state.workSec}s / ${state.restSec}s${setRestChunk}${readyChunk}`;
+          `${state.sets} ${t(setWord)} × ${state.intervals} ${t(intWord)} · ${state.workSec}s / ${state.restSec}s${setRestChunk}${readyChunk}`;
 
         el.btnGenderFemale.setAttribute("aria-pressed", String(state.gender === "female"));
         el.btnGenderMale.setAttribute("aria-pressed", String(state.gender === "male"));
@@ -3129,7 +3400,7 @@
         for (const btn of el.fsBtns) {
           btn.hidden = !supported;
           btn.setAttribute("aria-pressed", String(active));
-          btn.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
+          btn.setAttribute("aria-label", t(active ? "Exit fullscreen" : "Enter fullscreen"));
           btn.querySelector(".fs-icon").innerHTML = active ? ICONS.fsExit : ICONS.fsEnter;
         }
       }
@@ -3137,7 +3408,7 @@
       function renderHistory() {
         const list = History.load();
         const stats = History.computeStats(list);
-        el.histStreak.textContent = `${stats.streak}d`;
+        el.histStreak.textContent = state.language === "de" ? `${stats.streak} T` : `${stats.streak}d`;
         el.histWeek.textContent = String(stats.weekCount);
         el.histTotal.textContent = String(stats.totalWorkouts);
         el.histTime.textContent = formatClock(stats.totalSec);
@@ -3157,7 +3428,7 @@
           const meta = document.createElement("span");
           meta.className = "history-item-meta";
           meta.textContent =
-            `${item.sets}×${item.intervals} · ${item.workSec}s / ${item.restSec}s${item.sets > 1 ? ` · Set Rest ${item.setRestSec}s` : ""}`;
+            `${item.sets}×${item.intervals} · ${item.workSec}s / ${item.restSec}s${item.sets > 1 ? ` · ${t("Set Rest")} ${item.setRestSec}s` : ""}`;
           main.appendChild(when);
           main.appendChild(meta);
 
@@ -3175,7 +3446,7 @@
         clearTimeout(clearHistoryArmTimer);
         clearHistoryArmTimer = null;
         el.btnClearHistory.classList.remove("is-armed");
-        el.btnClearHistory.textContent = "Clear";
+        el.btnClearHistory.textContent = t("Clear");
       }
 
       function armOrClearHistory() {
@@ -3186,7 +3457,7 @@
           return;
         }
         el.btnClearHistory.classList.add("is-armed");
-        el.btnClearHistory.textContent = "Confirm?";
+        el.btnClearHistory.textContent = t("Confirm?");
         clearTimeout(clearHistoryArmTimer);
         clearHistoryArmTimer = setTimeout(disarmClearHistory, 3000);
       }
@@ -3196,7 +3467,7 @@
           btn.classList.toggle("is-muted", state.muted);
           btn.setAttribute("aria-pressed", String(state.muted));
           btn.querySelector(".mute-icon").innerHTML = state.muted ? ICONS.soundOff : ICONS.soundOn;
-          btn.querySelector(".mute-label").textContent = state.muted ? "Muted" : "Sound On";
+          btn.querySelector(".mute-label").textContent = t(state.muted ? "Muted" : "Sound On");
         }
       }
 
@@ -3209,21 +3480,21 @@
           opt.textContent = "Speech API unavailable";
           select.appendChild(opt);
           select.disabled = true;
-          el.voiceNote.textContent =
-            "Your browser does not support Web Speech synthesis. Optional transition beeps remain available.";
+          el.voiceNote.textContent = t("Your browser does not support speech synthesis. Transition beeps remain available.");
           el.voiceNote.hidden = false;
           return;
         }
 
-        const totalEng = AudioController.englishVoices.length;
-        if (totalEng === 0) {
+        const totalVoices = AudioController.availableVoices.length;
+        if (totalVoices === 0) {
           const opt = document.createElement("option");
           opt.value = "";
-          opt.textContent = "Device default voice";
+          opt.textContent = t("Device default voice");
           select.appendChild(opt);
           select.disabled = true;
-          el.voiceNote.textContent =
-            "No English voice was reported by the browser. The device default voice will be tried.";
+          el.voiceNote.textContent = t("The browser did not report a {language} voice. The device default voice will be tried with the selected language.", {
+            language: LANGUAGE_NAMES[state.language]
+          });
           el.voiceNote.hidden = false;
           return;
         }
@@ -3249,12 +3520,38 @@
         }
 
         if (isFallback) {
-          const wanted = state.gender === "male" ? "male" : "female";
-          el.voiceNote.textContent =
-            `Your browser didn't list a clearly labeled ${wanted} English voice. Showing available English voices so you can choose manually.`;
+          const wanted = t(state.gender === "male" ? "Male" : "Female").toLowerCase();
+          el.voiceNote.textContent = t("The browser did not list a clearly labeled {gender} {language} voice. All available voices for this language are shown.", {
+            gender: wanted,
+            language: LANGUAGE_NAMES[state.language]
+          });
           el.voiceNote.hidden = false;
         } else {
           el.voiceNote.hidden = true;
+        }
+      }
+
+      function changeLanguage(language) {
+        if (language !== "en" && language !== "de") return;
+        if (state.language === language) return;
+        AudioController.cancel();
+        state.language = language;
+        state.voiceURI = "";
+        Storage.save(state);
+        applyLanguage();
+        AudioController.refreshVoices();
+        syncSettingsUI();
+        renderVoiceDropdown();
+        renderHistory();
+
+        if (Engine.status === "running" || Engine.status === "paused") {
+          const phase = Engine.queue[Engine.phaseIndex];
+          const meta = phase && PHASE_META[phase.type];
+          if (phase && meta) {
+            const taglines = language === "de" ? meta.taglinesDe : meta.taglines;
+            Engine.taglineCache = taglines[(Engine.phaseIndex + phase.set) % taglines.length];
+            renderActivePhaseStatic();
+          }
         }
       }
 
@@ -3266,7 +3563,7 @@
         document.body.dataset.phase = phase.type;
         updateGradientStops(meta.colors[0], meta.colors[1]);
 
-        el.phaseBadge.textContent = meta.label;
+        el.phaseBadge.textContent = t(meta.label);
         el.phaseBadge.classList.remove("phase-pop");
         void el.phaseBadge.offsetWidth;
         el.phaseBadge.classList.add("phase-pop");
@@ -3279,12 +3576,18 @@
         if (nextPhase) {
           const nextMeta = PHASE_META[nextPhase.type];
           el.nextPhaseLine.innerHTML =
-            `Up next: <strong>${nextMeta.label} · ${nextPhase.durationSec}s</strong>`;
+            `${t("Up next:")} <strong>${t(nextMeta.label)} · ${nextPhase.durationSec}s</strong>`;
         } else {
-          el.nextPhaseLine.innerHTML = `Up next: <strong>Finish Line!</strong>`;
+          el.nextPhaseLine.innerHTML = `${t("Up next:")} <strong>${t("Finish Line!")}</strong>`;
         }
 
         el.btnPrev.disabled = Engine.phaseIndex === 0;
+        el.nextPhaseLine.setAttribute(
+          "aria-label",
+          nextPhase
+            ? `${t("Up next:")} ${t(PHASE_META[nextPhase.type].label)}`
+            : `${t("Up next:")} ${t("Finish Line!")}`
+        );
         renderPausedState();
       }
 
@@ -3292,10 +3595,10 @@
         const paused = Engine.status === "paused";
         document.body.classList.toggle("is-paused", paused);
         el.pausedPill.hidden = !paused;
-        el.timerStatusText.textContent = paused ? "PAUSED" : "LIVE WORKOUT";
+        el.timerStatusText.textContent = t(paused ? "PAUSED" : "LIVE WORKOUT");
         el.pauseResumeIcon.innerHTML = paused ? ICONS.play : ICONS.pause;
-        el.pauseResumeLabel.textContent = paused ? "Resume" : "Pause";
-        el.btnPauseResume.setAttribute("aria-label", paused ? "Resume workout" : "Pause workout");
+        el.pauseResumeLabel.textContent = t(paused ? "Resume" : "Pause");
+        el.btnPauseResume.setAttribute("aria-label", t(paused ? "Resume workout" : "Pause workout"));
         if (paused) {
           el.ringStage.classList.remove("is-countdown");
         }
@@ -3314,7 +3617,7 @@
         if (Engine.lastDisplayedSec !== displaySec) {
           Engine.lastDisplayedSec = displaySec;
           el.countdownNum.textContent = String(displaySec);
-          el.ringSublabel.textContent = displaySec === 1 ? "SECOND" : "SECONDS";
+          el.ringSublabel.textContent = t(displaySec === 1 ? "SECOND" : "SECONDS");
 
           if (displaySec >= 1 && displaySec <= 5 && Engine.status === "running") {
             el.countdownNum.classList.remove("tick-pop");
@@ -3330,7 +3633,7 @@
         el.metricLeft.textContent = formatClock(leftSec);
 
         const finishDate = new Date(Date.now() + leftSec * 1000);
-        el.metricFinish.textContent = finishDate.toLocaleTimeString([], {
+        el.metricFinish.textContent = finishDate.toLocaleTimeString(LANGUAGE_LOCALES[state.language], {
           hour: "2-digit",
           minute: "2-digit"
         });
@@ -3365,14 +3668,15 @@
         state.lastComicIndex = nextComicIdx;
         Storage.save(state);
 
-        const text = `“${QUOTES[nextQuoteIdx]}”`;
+        const quote = state.language === "de" ? GERMAN_QUOTES[nextQuoteIdx] : QUOTES[nextQuoteIdx];
+        const text = `“${quote}”`;
         const art = COMIC_ARTWORKS[nextComicIdx];
 
         const apply = () => {
           el.quoteText.textContent = text;
           el.comicImg.src = art.src;
-          el.comicImg.alt = art.alt;
-          el.comicCaption.textContent = art.badge;
+          el.comicImg.alt = t(art.alt);
+          el.comicCaption.textContent = t(art.badge);
         };
 
         if (!animate) {
@@ -3394,8 +3698,13 @@
         el.doneDuration.textContent = formatClock(Engine.totalDurationSec);
 
         const stats = Engine.lastSessionStats || History.computeStats();
-        const streakLabel = stats.streak <= 1 ? "Streak started!" : `${stats.streak}-day streak!`;
-        el.doneStreakPill.textContent = `Session #${stats.totalWorkouts} · ${streakLabel}`;
+        const streakLabel = stats.streak <= 1
+          ? t("Streak started!")
+          : state.language === "de"
+            ? `${stats.streak} ${t("day streak")}`
+            : `${stats.streak}-day streak!`;
+        const sessionLabel = state.language === "de" ? "Einheit" : "Session";
+        el.doneStreakPill.textContent = `${sessionLabel} #${stats.totalWorkouts} · ${streakLabel}`;
 
         pickNextVibe({ animate: false });
       }
@@ -3456,13 +3765,20 @@
 
       function testVoice() {
         AudioController.unlock();
-        AudioController.speak("Five, four, three, two, one. Go!", { force: true, interrupt: true });
+        const phrase = state.language === "de"
+          ? "Fünf, vier, drei, zwei, eins. Los!"
+          : "Five, four, three, two, one. Go!";
+        AudioController.speak(phrase, { force: true, interrupt: true });
       }
 
       /* ====================================================================
          9. EVENT BINDINGS
          ==================================================================== */
       function bindEvents() {
+        el.languageSelects.forEach((select) => {
+          select.addEventListener("change", () => changeLanguage(select.value));
+        });
+
         // Parameter stepper buttons (with press-and-hold acceleration)
         document.querySelectorAll(".step-btn").forEach((btn) => {
           let holdTimeout = null;
@@ -3649,6 +3965,7 @@
       AudioController.onVoicesUpdated = renderVoiceDropdown;
       AudioController.init();
       PWAController.init();
+      applyLanguage();
       syncSettingsUI();
       renderVoiceDropdown();
       renderHistory();

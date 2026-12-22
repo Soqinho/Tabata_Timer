@@ -21,3 +21,11 @@ URL and when served from the repository root.
 3. Launch **Tabata Pulse** from the Home Screen.
 
 The app is cached for offline use after its first successful load.
+
+## Language and voice
+
+Choose **English** or **Deutsch** from the language menu. The interface,
+spoken countdowns, phase announcements, and voice list follow that choice.
+Available system voices depend on the browser and device. On iPhone, install
+the desired language under **Settings → Accessibility → Spoken Content →
+Voices**, then reopen the app.
