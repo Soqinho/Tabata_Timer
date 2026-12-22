@@ -2615,7 +2615,7 @@
           }
         },
 
-        beep(kind = "work", { force = false } = {}) {
+        async beep(kind = "work", { force = false } = {}) {
           const enabled = kind === "countdown"
             ? state.countdownBeeps
             : kind === "halfway"
@@ -2626,9 +2626,16 @@
 
           const ctx = this.audioCtx;
           if (ctx.state !== "running") {
-            ctx.resume().catch((error) => {
+            try {
+              await ctx.resume();
+            } catch (error) {
               console.warn("Unable to resume the audio context for a beep.", error);
-            });
+              return;
+            }
+          }
+          if (ctx.state !== "running") {
+            console.warn("The audio context is not running; the beep was skipped.");
+            return;
           }
 
           const volume = kind === "countdown" ? state.countdownVolume : 1;
