@@ -1171,6 +1171,26 @@
       opacity: 0;
       transform: translateY(6px);
     }
+    .quote-attribution {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .quote-source {
+      color: #6ee7b7;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .quote-translation {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
 
     .done-actions {
       width: 100%;
@@ -1988,6 +2008,11 @@
         <div class="quote-card">
           <span class="quote-eyebrow">Fuel For Your Next Session</span>
           <p class="quote-text" id="quote-text"></p>
+          <div class="quote-attribution">
+            <span id="quote-author"></span>
+            <a class="quote-source" id="quote-source" target="_blank" rel="noopener noreferrer">Source</a>
+            <span class="quote-translation" id="quote-translation" hidden></span>
+          </div>
           <button type="button" class="btn-ghost" id="btn-next-quote">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
@@ -2152,6 +2177,8 @@
         "Streak started!": "Serie gestartet!",
         "Fuel For Your Next Session": "Motivation fürs nächste Training",
         "Next Quote": "Nächstes Zitat",
+        "Source": "Quelle",
+        "Translation": "Übersetzung",
         "Restart Workout": "Training wiederholen",
         "Back to Settings": "Zurück zu den Einstellungen",
         "Get ready": "Bereit machen",
@@ -2162,39 +2189,6 @@
         "Set Rest": "Satzpause",
         "s": "s"
       };
-
-      const GERMAN_QUOTES = [
-        "Der erste Schritt war schwer. Der letzte hat dich stärker gemacht.",
-        "Du musst nicht schnell sein. Du musst nur weitergehen.",
-        "Heute hast du bewiesen, dass dein Wille länger durchhält als die Ausrede.",
-        "Jede Wiederholung war eine Entscheidung für dich selbst.",
-        "Fortschritt entsteht, wenn du auch dann weitermachst, wenn es unbequem wird.",
-        "Du bist nicht hier, um perfekt zu sein. Du bist hier, um dranzubleiben.",
-        "Ein starkes Ende beginnt mit dem Mut anzufangen.",
-        "Dein Einsatz heute ist die Grundlage für dein Können morgen.",
-        "Die schwierigste Runde liegt jetzt hinter dir – und du bist noch da.",
-        "Kleine Siege, regelmäßig gesammelt, werden zu großen Veränderungen.",
-        "Du hast deinem Zweifel gerade eine klare Antwort gegeben.",
-        "Stärke wächst in den Momenten, in denen Aufgeben leichter wäre.",
-        "Der Timer ist abgelaufen. Dein nächstes Ziel wartet schon.",
-        "Du musst nicht alles auf einmal schaffen. Nur diesen einen Schritt.",
-        "Aus Anstrengung wird Ausdauer, wenn du immer wieder zurückkehrst.",
-        "Heute hast du nicht nur trainiert. Du hast dir selbst vertraut.",
-        "Jeder Abschluss ist ein neuer Startpunkt.",
-        "Disziplin bedeutet, deinem Ziel auch an gewöhnlichen Tagen Platz zu geben.",
-        "Dein Tempo gehört dir. Dein Fortschritt auch.",
-        "Der Körper hat gearbeitet und der Kopf ist mitgewachsen.",
-        "Mut ist, die erste Wiederholung zu beginnen; Stärke ist, sie zu beenden.",
-        "Du bist heute weitergekommen, weil du heute aufgetaucht bist.",
-        "Ein Ziel wird erreichbar, wenn du es in nächste Schritte zerlegst.",
-        "Lass die Erholung dich aufladen, nicht zurückhalten.",
-        "Die Bestleistung von morgen beginnt mit der Gewohnheit von heute.",
-        "Du hast nicht auf Motivation gewartet – du hast angefangen.",
-        "Anstrengung vergeht. Das Vertrauen in dich selbst bleibt.",
-        "Du hast dir diesen Stolz durch deinen Einsatz verdient.",
-        "Konstanz macht aus einem guten Vorsatz eine starke Gewohnheit.",
-        "Feiere den Abschluss. Dann setz dir ein neues Ziel."
-      ];
 
       function t(text, values = {}) {
         let translated = state.language === "de" ? (GERMAN_TEXT[text] || text) : text;
@@ -2345,39 +2339,189 @@
       };
 
       /* ====================================================================
-         2. ORIGINAL MOTIVATIONAL LINES
+         2. ATTRIBUTED SPORTS QUOTES
          ==================================================================== */
       const QUOTES = [
-        "The first step was hard. The last one made you stronger.",
-        "You don't have to be fast. You just have to keep moving.",
-        "Today, you proved your will can outlast an excuse.",
-        "Every rep was a choice to show up for yourself.",
-        "Progress grows when you keep going through discomfort.",
-        "You are not here to be perfect. You are here to stay with it.",
-        "A strong finish begins with the courage to start.",
-        "Today's effort is the foundation of tomorrow's ability.",
-        "The toughest round is behind you — and you are still standing.",
-        "Small wins, repeated often, become big changes.",
-        "You just gave your doubts a clear answer.",
-        "Strength grows in the moments when quitting would be easier.",
-        "The timer is done. Your next goal is waiting.",
-        "You don't have to do it all at once. Just take this next step.",
-        "Effort becomes endurance each time you return.",
-        "Today, you didn't just train. You trusted yourself.",
-        "Every finish line is a new starting point.",
-        "Discipline is making room for your goal on ordinary days.",
-        "Your pace belongs to you. So does your progress.",
-        "Your body worked hard, and your mindset grew with it.",
-        "Courage starts the first rep; strength carries it through.",
-        "You moved forward today because you showed up today.",
-        "A goal becomes reachable when you break it into next steps.",
-        "Let recovery recharge you, not hold you back.",
-        "Tomorrow's personal best begins with today's habit.",
-        "You didn't wait for motivation — you got started.",
-        "Effort fades. The confidence you earned stays.",
-        "You earned this pride through your effort.",
-        "Consistency turns a good intention into a strong habit.",
-        "Celebrate the finish. Then choose a new goal."
+        {
+          en: "Suffer now, and live the rest of your life as a champion.",
+          de: "Leide jetzt und lebe den Rest deines Lebens als Champion.",
+          author: "Muhammad Ali",
+          source: "https://en.wikiquote.org/wiki/Muhammad_Ali"
+        },
+        {
+          en: "We all have to take defeats in life.",
+          de: "Wir alle müssen im Leben Niederlagen hinnehmen.",
+          author: "Muhammad Ali",
+          source: "https://en.wikiquote.org/wiki/Muhammad_Ali"
+        },
+        {
+          en: "Age is whatever you think it is. You are as old as you think you are.",
+          de: "Das Alter ist, was du darunter verstehst. Du bist so alt, wie du denkst.",
+          author: "Muhammad Ali",
+          source: "https://en.wikiquote.org/wiki/Muhammad_Ali"
+        },
+        {
+          en: "I'm retiring because there are more pleasant things to do than beat up people.",
+          de: "Ich höre auf, weil es angenehmere Dinge gibt, als Menschen zu verprügeln.",
+          author: "Muhammad Ali",
+          source: "https://en.wikiquote.org/wiki/Muhammad_Ali"
+        },
+        {
+          en: "It's just a job. Grass grows, birds fly, waves pound the sand. I beat people up.",
+          de: "Es ist nur ein Job. Gras wächst, Vögel fliegen, Wellen schlagen ans Ufer. Ich verprügle Leute.",
+          author: "Muhammad Ali",
+          source: "https://en.wikiquote.org/wiki/Muhammad_Ali"
+        },
+        {
+          en: "I've failed over and over and over again in my life. And that is why I succeed.",
+          de: "Ich bin in meinem Leben immer wieder gescheitert. Genau deshalb bin ich erfolgreich.",
+          author: "Michael Jordan",
+          source: "https://en.wikiquote.org/wiki/Michael_Jordan"
+        },
+        {
+          en: "I can accept failure. Everyone fails at something. But I can't accept not trying.",
+          de: "Ich kann Scheitern akzeptieren. Jeder scheitert an etwas. Aber nicht zu versuchen, kann ich nicht akzeptieren.",
+          author: "Michael Jordan",
+          source: "https://en.wikiquote.org/wiki/Michael_Jordan"
+        },
+        {
+          en: "Talent wins games, but teamwork and intelligence wins championships.",
+          de: "Talent gewinnt Spiele, aber Teamwork und Verstand gewinnen Meisterschaften.",
+          author: "Michael Jordan",
+          source: "https://en.wikiquote.org/wiki/Michael_Jordan"
+        },
+        {
+          en: "Limits, like fears, are often just an illusion.",
+          de: "Grenzen sind, wie Ängste, oft nur eine Illusion.",
+          author: "Michael Jordan",
+          source: "https://en.wikiquote.org/wiki/Michael_Jordan"
+        },
+        {
+          en: "I approached everything step by step.",
+          de: "Ich bin alles Schritt für Schritt angegangen.",
+          author: "Michael Jordan",
+          source: "https://en.wikiquote.org/wiki/Michael_Jordan"
+        },
+        {
+          en: "The battles that count aren't the ones for gold medals.",
+          de: "Die entscheidenden Kämpfe sind nicht die um Goldmedaillen.",
+          author: "Jesse Owens",
+          source: "https://en.wikiquote.org/wiki/Jesse_Owens"
+        },
+        {
+          en: "The struggles within yourself — that's where it's at.",
+          de: "Die Kämpfe in dir selbst — darauf kommt es an.",
+          author: "Jesse Owens",
+          source: "https://en.wikiquote.org/wiki/Jesse_Owens"
+        },
+        {
+          en: "The only victory that counts is the one over yourself.",
+          de: "Der einzige Sieg, der zählt, ist der über dich selbst.",
+          author: "Jesse Owens",
+          source: "https://en.wikiquote.org/wiki/Jesse_Owens"
+        },
+        {
+          en: "The road to the Olympics leads ... to the best within us.",
+          de: "Der Weg zu den Olympischen Spielen führt ... zum Besten in uns.",
+          author: "Jesse Owens",
+          source: "https://en.wikiquote.org/wiki/Jesse_Owens"
+        },
+        {
+          en: "It all goes so fast, and character makes the difference when it's close.",
+          de: "Alles geht so schnell, und bei knappem Ausgang macht der Charakter den Unterschied.",
+          author: "Jesse Owens",
+          source: "https://en.wikiquote.org/wiki/Jesse_Owens"
+        },
+        {
+          en: "I always swing at the ball with all my might.",
+          de: "Ich schlage immer mit aller Kraft nach dem Ball.",
+          author: "Babe Ruth",
+          source: "https://en.wikiquote.org/wiki/Babe_Ruth"
+        },
+        {
+          en: "I hit or miss big.",
+          de: "Ich treffe groß oder verfehle groß.",
+          author: "Babe Ruth",
+          source: "https://en.wikiquote.org/wiki/Babe_Ruth"
+        },
+        {
+          en: "Why should I try to hurt any ball players?",
+          de: "Warum sollte ich versuchen, andere Spieler zu verletzen?",
+          author: "Babe Ruth",
+          source: "https://en.wikiquote.org/wiki/Babe_Ruth"
+        },
+        {
+          en: "All I ask is that you respect me as a human being.",
+          de: "Alles, worum ich bitte, ist, mich als Menschen zu respektieren.",
+          author: "Jackie Robinson",
+          source: "https://en.wikiquote.org/wiki/Jackie_Robinson"
+        },
+        {
+          en: "A life is not important except in the impact it has on other lives.",
+          de: "Ein Leben zählt nur durch den Einfluss, den es auf andere Leben hat.",
+          author: "Jackie Robinson",
+          source: "https://en.wikiquote.org/wiki/Jackie_Robinson"
+        },
+        {
+          en: "True heroism is remarkably sober, very undramatic.",
+          de: "Wahrer Heroismus ist bemerkenswert nüchtern und undramatisch.",
+          author: "Arthur Ashe",
+          source: "https://en.wikiquote.org/wiki/Arthur_Ashe"
+        },
+        {
+          en: "We must believe in the power of education.",
+          de: "Wir müssen an die Kraft der Bildung glauben.",
+          author: "Arthur Ashe",
+          source: "https://en.wikiquote.org/wiki/Arthur_Ashe"
+        },
+        {
+          en: "I was born for soccer, just as Beethoven was born for music.",
+          de: "Ich wurde für den Fußball geboren, so wie Beethoven für die Musik.",
+          author: "Pelé",
+          source: "https://en.wikiquote.org/wiki/Pel%C3%A9"
+        },
+        {
+          en: "Every kid around the world who plays soccer wants to be Pelé.",
+          de: "Jedes Kind auf der Welt, das Fußball spielt, möchte Pelé sein.",
+          author: "Pelé",
+          source: "https://en.wikiquote.org/wiki/Pel%C3%A9"
+        },
+        {
+          en: "I played because I was dedicated to being the best.",
+          de: "Ich spielte, weil ich entschlossen war, der Beste zu sein.",
+          author: "Bill Russell",
+          source: "https://en.wikiquote.org/wiki/Bill_Russell"
+        },
+        {
+          en: "I dedicated myself to making that team the best.",
+          de: "Ich setzte mich dafür ein, dieses Team zum besten zu machen.",
+          author: "Bill Russell",
+          source: "https://en.wikiquote.org/wiki/Bill_Russell"
+        },
+        {
+          en: "To me, one of the most beautiful things to see is a group of men coordinating their efforts toward a common goal ...",
+          de: "Für mich ist es wunderschön zu sehen, wie eine Gruppe gemeinsam auf ein Ziel hinarbeitet ...",
+          author: "Bill Russell",
+          source: "https://en.wikiquote.org/wiki/Bill_Russell"
+        },
+        {
+          en: "We are going to relentlessly chase perfection ...",
+          de: "Wir werden unbeirrbar nach Perfektion streben ...",
+          author: "Vince Lombardi",
+          source: "https://en.wikiquote.org/wiki/Vince_Lombardi"
+        },
+        {
+          en: "We shall play every game to the hilt ...",
+          de: "Wir werden jedes Spiel mit vollem Einsatz bestreiten ...",
+          author: "Vince Lombardi",
+          source: "https://en.wikiquote.org/wiki/Vince_Lombardi"
+        },
+        {
+          en: "Teamwork is what the Green Bay Packers were all about.",
+          de: "Teamgeist war das, worum es bei den Green Bay Packers ging.",
+          author: "Vince Lombardi",
+          source: "https://en.wikiquote.org/wiki/Vince_Lombardi"
+        }
       ];
 
       /* ====================================================================
@@ -3108,6 +3252,9 @@
         doneIntervals: document.getElementById("done-intervals"),
         doneDuration: document.getElementById("done-duration"),
         quoteText: document.getElementById("quote-text"),
+        quoteAuthor: document.getElementById("quote-author"),
+        quoteSource: document.getElementById("quote-source"),
+        quoteTranslation: document.getElementById("quote-translation"),
         btnNextQuote: document.getElementById("btn-next-quote"),
         btnRestart: document.getElementById("btn-restart"),
         btnBackSettings: document.getElementById("btn-back-settings"),
@@ -3244,6 +3391,10 @@
         applyLanguage();
         syncSettingsUI();
         renderHistory();
+        if (!document.getElementById("view-done").hidden) {
+          const quote = QUOTES[state.lastQuoteIndex];
+          if (quote) renderQuote(quote);
+        }
 
         if (Engine.status === "running" || Engine.status === "paused") {
           const phase = Engine.queue[Engine.phaseIndex];
@@ -3347,6 +3498,16 @@
         el.overallBar.setAttribute("aria-valuenow", String(Math.round(overallPct)));
       }
 
+      function renderQuote(quote) {
+        const quoteText = state.language === "de" ? quote.de : quote.en;
+        el.quoteText.textContent = `“${quoteText}”`;
+        el.quoteAuthor.textContent = quote.author;
+        el.quoteSource.href = quote.source;
+        el.quoteSource.textContent = t("Source");
+        el.quoteTranslation.textContent = state.language === "de" ? t("Translation") : "";
+        el.quoteTranslation.hidden = state.language !== "de";
+      }
+
       function pickNextVibe({ animate = false } = {}) {
         let nextQuoteIdx;
         if (QUOTES.length <= 1) {
@@ -3369,12 +3530,11 @@
         state.lastComicIndex = nextComicIdx;
         Storage.save(state);
 
-        const quote = state.language === "de" ? GERMAN_QUOTES[nextQuoteIdx] : QUOTES[nextQuoteIdx];
-        const text = `“${quote}”`;
+        const quote = QUOTES[nextQuoteIdx];
         const art = COMIC_ARTWORKS[nextComicIdx];
 
         const apply = () => {
-          el.quoteText.textContent = text;
+          renderQuote(quote);
           el.comicImg.src = art.src;
           el.comicImg.alt = t(art.alt);
           el.comicCaption.textContent = t(art.badge);

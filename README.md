@@ -28,6 +28,8 @@ Choose **English** or **Deutsch** from the language menu. The interface,
 labels, and workout text follow that choice. The configurable countdown beeps
 once per second from five to zero, with the pitch rising toward the phase
 change. Enable or disable it and adjust its volume and starting pitch in
-**Sound Settings**. The completion screen displays one of 30 original
-motivational lines alongside a trophy and medals; the lines are not attributed
-to real athletes.
+**Sound Settings**. The completion screen displays one of 30 short quotations
+attributed to famous athletes, alongside a trophy and medals. Each speaker's
+name is shown, and the source link opens the quotation's Wikiquote entry with
+its cited provenance. In German mode, the displayed wording is a German
+translation of the English quotation and is labeled as a translation.
