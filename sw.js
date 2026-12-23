@@ -1,14 +1,11 @@
-const CACHE_NAME = "tabata-pulse-v8";
+const CACHE_NAME = "tabata-pulse-v9";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./assets/done-anime-female-win.svg",
-  "./assets/done-anime-male-hero.svg",
-  "./assets/done-anime-female-stairs.svg",
-  "./assets/done-anime-male-highfive.svg"
+  "./assets/victory-trophy-medals.svg"
 ];
 
 self.addEventListener("install", (event) => {

@@ -1959,8 +1959,8 @@
          ================================================================ -->
     <section id="view-done" class="view" hidden aria-label="Workout Complete">
       <div class="done-stage">
-        <div class="comic-showcase" id="comic-showcase" role="button" tabindex="0" aria-label="Show next victory comic and quote">
-          <img id="comic-img" class="comic-img" src="./assets/done-anime-female-win.svg" alt="Modern anime victory illustration" />
+        <div class="comic-showcase" id="comic-showcase" role="button" tabindex="0" aria-label="Show next victory quote">
+          <img id="comic-img" class="comic-img" src="./assets/victory-trophy-medals.svg" alt="Trophy and medals" />
           <span class="comic-badge-pill" id="comic-caption">VICTORY MODE</span>
         </div>
 
@@ -1995,7 +1995,7 @@
               <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
               <path d="M16 16h5v5" />
             </svg>
-            Next Vibe & Quote
+            Next Quote
           </button>
         </div>
 
@@ -2067,7 +2067,8 @@
         "Previous phase": "Vorherige Phase",
         "Skip to next phase": "Zur nächsten Phase",
         "Reset workout": "Training zurücksetzen",
-        "Show next victory comic and quote": "Nächstes Erfolgsmotiv und Zitat anzeigen",
+        "Show next victory quote": "Nächstes Erfolgsmotto anzeigen",
+        "Trophy and medals": "Pokal und Medaillen",
         "Recent completed workouts": "Zuletzt absolvierte Trainings",
         "Overall workout progress": "Gesamtfortschritt des Trainings",
         "Modern anime athletic woman celebrating with a joyful peace sign and towel": "Anime-Illustration einer sportlichen Frau, die mit Peace-Zeichen und Handtuch jubelt",
@@ -2150,7 +2151,7 @@
         "Every rep counted. Time to hydrate and soak in the win.": "Jede Wiederholung zählt. Trink etwas und genieß deinen Erfolg.",
         "Streak started!": "Serie gestartet!",
         "Fuel For Your Next Session": "Motivation fürs nächste Training",
-        "Next Vibe & Quote": "Neues Motiv & Zitat",
+        "Next Quote": "Nächstes Zitat",
         "Restart Workout": "Training wiederholen",
         "Back to Settings": "Zurück zu den Einstellungen",
         "Get ready": "Bereit machen",
@@ -2163,26 +2164,36 @@
       };
 
       const GERMAN_QUOTES = [
-        "Dein zukünftiges Ich gibt dir gerade ein High-five. Bis zum nächsten Training!",
-        "Beine: 0. Du: 1. Bereit für die Revanche?",
-        "Du hast Tabata nicht nur überstanden – du hast der Schwerkraft getrotzt und gewonnen.",
-        "Achtung: Die Treppen von morgen werden dich respektieren.",
-        "Kaffee ist toll, aber die eigenen Ausreden zu besiegen fühlt sich besser an.",
-        "Training geschafft! Dein Sofa ist stolz, dass du es dir verdient hast.",
-        "Überraschung: Du bist viel stärker, als dein Kopf bei Intervall 6 behauptet hat.",
-        "Erholen, auftanken, wiederholen. Gleiche Zeit nächste Runde?",
-        "War's anstrengend? Glückwunsch – dein nächstes Level wird freigeschaltet.",
-        "Du bist angetreten, hast alles gegeben und nicht mit dem Timer verhandelt.",
-        "Endorphine freigeschaltet! Heute bist du offiziell nicht zu stoppen.",
-        "Dein Herzschlag hat diesem Training gerade fünf Sterne gegeben.",
-        "Eilmeldung: Sportler gibt nicht auf und gewinnt den Tag.",
-        "Jeder Einsatz heute ist eine Investition in deine nächste Bestleistung.",
-        "Gute Nachricht: Das Schwere ist vorbei. Noch besser: Du hast es gerockt.",
-        "Fühlt sich „geschafft“ nicht gut an? Heb dir das Gefühl fürs nächste Training auf.",
-        "Disziplin kam herein und hat die Lautstärke aufgedreht.",
-        "High-five an deine Lunge – Überstunden gemacht und abgeliefert.",
-        "Das Aufwärmen fürs nächste Training ist jetzt schon nervös.",
-        "Beständigkeit schlägt Perfektion. Bis zum nächsten Mal!"
+        "Der erste Schritt war schwer. Der letzte hat dich stärker gemacht.",
+        "Du musst nicht schnell sein. Du musst nur weitergehen.",
+        "Heute hast du bewiesen, dass dein Wille länger durchhält als die Ausrede.",
+        "Jede Wiederholung war eine Entscheidung für dich selbst.",
+        "Fortschritt entsteht, wenn du auch dann weitermachst, wenn es unbequem wird.",
+        "Du bist nicht hier, um perfekt zu sein. Du bist hier, um dranzubleiben.",
+        "Ein starkes Ende beginnt mit dem Mut anzufangen.",
+        "Dein Einsatz heute ist die Grundlage für dein Können morgen.",
+        "Die schwierigste Runde liegt jetzt hinter dir – und du bist noch da.",
+        "Kleine Siege, regelmäßig gesammelt, werden zu großen Veränderungen.",
+        "Du hast deinem Zweifel gerade eine klare Antwort gegeben.",
+        "Stärke wächst in den Momenten, in denen Aufgeben leichter wäre.",
+        "Der Timer ist abgelaufen. Dein nächstes Ziel wartet schon.",
+        "Du musst nicht alles auf einmal schaffen. Nur diesen einen Schritt.",
+        "Aus Anstrengung wird Ausdauer, wenn du immer wieder zurückkehrst.",
+        "Heute hast du nicht nur trainiert. Du hast dir selbst vertraut.",
+        "Jeder Abschluss ist ein neuer Startpunkt.",
+        "Disziplin bedeutet, deinem Ziel auch an gewöhnlichen Tagen Platz zu geben.",
+        "Dein Tempo gehört dir. Dein Fortschritt auch.",
+        "Der Körper hat gearbeitet und der Kopf ist mitgewachsen.",
+        "Mut ist, die erste Wiederholung zu beginnen; Stärke ist, sie zu beenden.",
+        "Du bist heute weitergekommen, weil du heute aufgetaucht bist.",
+        "Ein Ziel wird erreichbar, wenn du es in nächste Schritte zerlegst.",
+        "Lass die Erholung dich aufladen, nicht zurückhalten.",
+        "Die Bestleistung von morgen beginnt mit der Gewohnheit von heute.",
+        "Du hast nicht auf Motivation gewartet – du hast angefangen.",
+        "Anstrengung vergeht. Das Vertrauen in dich selbst bleibt.",
+        "Du hast dir diesen Stolz durch deinen Einsatz verdient.",
+        "Konstanz macht aus einem guten Vorsatz eine starke Gewohnheit.",
+        "Feiere den Abschluss. Dann setz dir ein neues Ziel."
       ];
 
       function t(text, values = {}) {
@@ -2232,7 +2243,7 @@
           ["btn-pause-resume", "Pause workout"],
           ["btn-next", "Skip to next phase"],
           ["btn-reset", "Reset workout"],
-          ["comic-showcase", "Show next victory comic and quote"],
+          ["comic-showcase", "Show next victory quote"],
           ["history-list", "Recent completed workouts"],
           ["overall-progressbar", "Overall workout progress"]
         ];
@@ -2259,24 +2270,9 @@
 
       const COMIC_ARTWORKS = [
         {
-          src: "./assets/done-anime-female-win.svg",
-          alt: "Modern anime athletic woman celebrating with a joyful peace sign and towel",
+          src: "./assets/victory-trophy-medals.svg",
+          alt: "Trophy and medals",
           badge: "VICTORY ENERGY"
-        },
-        {
-          src: "./assets/done-anime-male-hero.svg",
-          alt: "Modern anime athletic man raising a glowing fist triumphantly",
-          badge: "HERO MODE UNLOCKED"
-        },
-        {
-          src: "./assets/done-anime-female-stairs.svg",
-          alt: "Modern anime female sprinter standing triumphantly on glowing stairs",
-          badge: "STAIRS: DEFEATED"
-        },
-        {
-          src: "./assets/done-anime-male-highfive.svg",
-          alt: "Modern anime male runner high-fiving his glowing future self",
-          badge: "FUTURE SELF APPROVED"
         }
       ];
 
@@ -2349,29 +2345,39 @@
       };
 
       /* ====================================================================
-         2. MOTIVATING & WITTY QUOTES (20 curated English quotes)
+         2. ORIGINAL MOTIVATIONAL LINES
          ==================================================================== */
       const QUOTES = [
-        "Your future self just high-fived you. See you next session!",
-        "Legs: 0. You: 1. Ready for the rematch?",
-        "You didn't just survive Tabata — you argued with gravity and won.",
-        "Spoiler alert: tomorrow's stairs are about to respect you.",
-        "Coffee is great, but beating your own excuses hits different.",
-        "Workout complete! Your couch is proud of you for earning it.",
-        "Plot twist: you're way stronger than your brain claimed on interval 6.",
-        "Rest, refuel, repeat. Same time next round?",
-        "If that felt spicy, congrats — that's upgrade fuel working.",
-        "You showed up, pushed hard, and didn't negotiate with the timer.",
-        "Endorphins unlocked! Consider yourself officially unstoppable today.",
-        "Your heart rate just wrote a five-star review of that session.",
-        "Breaking news: local athlete refuses to quit, wins the day.",
-        "Every drop of effort today is a deposit for next time's personal best.",
-        "Good news: the hard part is done. Better news: you crushed it.",
-        "Notice how good 'done' feels? Bottling that up for your next workout.",
-        "Discipline walked into the room and turned up the volume.",
-        "High five to the lungs — they worked overtime and delivered.",
-        "Next session's warm-up is already nervous about you.",
-        "Consistency beats perfection every single time. See you back here!"
+        "The first step was hard. The last one made you stronger.",
+        "You don't have to be fast. You just have to keep moving.",
+        "Today, you proved your will can outlast an excuse.",
+        "Every rep was a choice to show up for yourself.",
+        "Progress grows when you keep going through discomfort.",
+        "You are not here to be perfect. You are here to stay with it.",
+        "A strong finish begins with the courage to start.",
+        "Today's effort is the foundation of tomorrow's ability.",
+        "The toughest round is behind you — and you are still standing.",
+        "Small wins, repeated often, become big changes.",
+        "You just gave your doubts a clear answer.",
+        "Strength grows in the moments when quitting would be easier.",
+        "The timer is done. Your next goal is waiting.",
+        "You don't have to do it all at once. Just take this next step.",
+        "Effort becomes endurance each time you return.",
+        "Today, you didn't just train. You trusted yourself.",
+        "Every finish line is a new starting point.",
+        "Discipline is making room for your goal on ordinary days.",
+        "Your pace belongs to you. So does your progress.",
+        "Your body worked hard, and your mindset grew with it.",
+        "Courage starts the first rep; strength carries it through.",
+        "You moved forward today because you showed up today.",
+        "A goal becomes reachable when you break it into next steps.",
+        "Let recovery recharge you, not hold you back.",
+        "Tomorrow's personal best begins with today's habit.",
+        "You didn't wait for motivation — you got started.",
+        "Effort fades. The confidence you earned stays.",
+        "You earned this pride through your effort.",
+        "Consistency turns a good intention into a strong habit.",
+        "Celebrate the finish. Then choose a new goal."
       ];
 
       /* ====================================================================
@@ -2615,7 +2621,7 @@
           }
         },
 
-        async beep(kind = "work", { force = false } = {}) {
+        async beep(kind = "work", { force = false, countdownSec = 5 } = {}) {
           const enabled = kind === "countdown"
             ? state.countdownBeeps
             : kind === "halfway"
@@ -2655,7 +2661,9 @@
           };
 
           if (kind === "countdown") {
-            playTone(state.countdownPitch, 0, 0.22, 0.18, "sine");
+            const pitchStep = state.countdownPitch * 0.12;
+            const pitch = state.countdownPitch + (5 - countdownSec) * pitchStep;
+            playTone(pitch, 0, 0.22, 0.18, "sine");
           } else if (kind === "work") {
             playTone(880, 0, 0.16, 0.16, "triangle");
             playTone(1174.66, 0.09, 0.18, 0.14, "sine");
@@ -2776,7 +2784,7 @@
         phaseEndTime: 0,
         pausedRemainingMs: 0,
         rafId: null,
-        warningBeepPlayed: false,
+        lastCountdownSecond: null,
         halfwayAnnounced: false,
         lastDisplayedSec: null,
         lastPhaseIndexRendered: -1,
@@ -2799,13 +2807,13 @@
           this.scheduleTick();
         },
 
-        enterPhase(index, { announce = true } = {}) {
+        enterPhase(index, { announce = true, suppressTransitionBeep = false } = {}) {
           this.phaseIndex = index;
           const phase = this.queue[index];
           this.phaseDurationMs = phase.durationSec * 1000;
           this.phaseEndTime = performance.now() + this.phaseDurationMs;
           this.pausedRemainingMs = this.phaseDurationMs;
-          this.warningBeepPlayed = false;
+          this.lastCountdownSecond = null;
           this.halfwayAnnounced = false;
           this.lastDisplayedSec = null;
           this.lastPhaseIndexRendered = -1;
@@ -2816,8 +2824,10 @@
           const taglines = state.language === "de" ? meta.taglinesDe : pool;
           this.taglineCache = taglines[(index + phase.set) % taglines.length];
 
-          if (announce) {
+          if (announce && !suppressTransitionBeep) {
             AudioController.beep(phase.type);
+          }
+          if (announce) {
             if (phase.durationSec <= 5 && this.status === "running") {
               this.triggerWarningBeep(phase.durationSec);
             }
@@ -2828,9 +2838,9 @@
         },
 
         triggerWarningBeep(sec) {
-          if (sec < 1 || sec > 5 || this.warningBeepPlayed) return;
-          this.warningBeepPlayed = true;
-          AudioController.beep("countdown");
+          if (sec < 0 || sec > 5 || this.lastCountdownSecond === sec) return;
+          this.lastCountdownSecond = sec;
+          AudioController.beep("countdown", { countdownSec: sec });
         },
 
         pause() {
@@ -2899,12 +2909,12 @@
           el.phaseTagline.classList.add("is-halfway");
         },
 
-        finish() {
+        finish({ suppressDoneBeep = false } = {}) {
           this.stopLoop();
           this.status = "done";
           this.lastSessionStats = History.record(state, this.totalDurationSec);
           renderHistory();
-          AudioController.beep("done");
+          if (!suppressDoneBeep) AudioController.beep("done");
           WakeLockController.release();
           disarmResetButton();
           document.body.classList.remove("is-paused");
@@ -2931,7 +2941,7 @@
             const nextPhase = this.queue[this.phaseIndex];
             this.phaseDurationMs = nextPhase.durationSec * 1000;
             this.phaseEndTime = now + this.phaseDurationMs - overshootMs;
-            this.warningBeepPlayed = false;
+            this.lastCountdownSecond = null;
             this.halfwayAnnounced = false;
             this.lastDisplayedSec = null;
             remainingMs = this.phaseEndTime - now;
@@ -2944,7 +2954,7 @@
 
           const curPhase = this.queue[this.phaseIndex];
           const curSec = Math.ceil(remainingMs / 1000);
-          if (curPhase && curSec < 5) this.warningBeepPlayed = true;
+          if (curPhase && curSec < 5) this.lastCountdownSecond = curSec;
           if (curPhase && remainingMs < Math.floor(curPhase.durationSec / 2) * 1000 - 800) {
             this.halfwayAnnounced = true;
           }
@@ -2959,11 +2969,17 @@
             const remainingMs = this.phaseEndTime - now;
 
             if (remainingMs <= 0) {
+              this.triggerWarningBeep(0);
+              const zeroBeepWillPlay =
+                state.countdownBeeps && !state.muted && state.countdownVolume > 0;
               if (this.phaseIndex + 1 >= this.queue.length) {
-                this.finish();
+                this.finish({ suppressDoneBeep: zeroBeepWillPlay });
                 return;
               }
-              this.enterPhase(this.phaseIndex + 1, { announce: true });
+              this.enterPhase(this.phaseIndex + 1, {
+                announce: true,
+                suppressTransitionBeep: zeroBeepWillPlay
+              });
             } else {
               const displaySec = Math.ceil(remainingMs / 1000);
               const phase = this.queue[this.phaseIndex];
@@ -2983,10 +2999,7 @@
                   }
                 }
               }
-              if (!this.warningBeepPlayed && phase.durationSec > 5 && remainingMs <= 5000) {
-                if (remainingMs > 4200) this.triggerWarningBeep(5);
-                else this.warningBeepPlayed = true;
-              }
+              if (displaySec <= 5 && displaySec >= 1) this.triggerWarningBeep(displaySec);
               renderActiveFrame(remainingMs);
             }
             this.rafId = requestAnimationFrame(loop);
