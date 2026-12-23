@@ -5,7 +5,7 @@ const ASSETS = [
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./assets/victory-trophy-medals.svg"
+  "./victory-trophy-medals.svg"
 ];
 
 self.addEventListener("install", (event) => {
