@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabata-pulse-v9";
+const CACHE_NAME = "tabata-pulse-v10";
 const ASSETS = [
   "./",
   "./index.html",
